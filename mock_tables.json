@@ -1,0 +1,47 @@
+[
+  {
+    "db_id": "demo_db",
+    "table_names_original": [
+      "student",
+      "takes"
+    ],
+    "column_names_original": [
+      [
+        -1,
+        "*"
+      ],
+      [
+        0,
+        "id"
+      ],
+      [
+        0,
+        "name"
+      ],
+      [
+        1,
+        "id"
+      ],
+      [
+        1,
+        "year"
+      ]
+    ],
+    "column_types": [
+      "text",
+      "number",
+      "text",
+      "number",
+      "number"
+    ],
+    "primary_keys": [
+      1
+    ],
+    "foreign_keys": [
+      [
+        3,
+        1
+      ]
+    ]
+  }
+]

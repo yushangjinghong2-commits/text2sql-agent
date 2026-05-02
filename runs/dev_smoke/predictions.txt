@@ -1,0 +1,2 @@
+SELECT singer.Singer_ID FROM singer
+SELECT COUNT(*) FROM singer

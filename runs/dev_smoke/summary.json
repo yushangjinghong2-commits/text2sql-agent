@@ -1,0 +1,28 @@
+{
+  "dataset": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\dev.json",
+  "database_root": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database",
+  "output_dir": "C:\\Users\\12240\\Desktop\\databasePJ\\text2sql-agent\\runs\\dev_smoke",
+  "sample_count": 2,
+  "predictions_file": "C:\\Users\\12240\\Desktop\\databasePJ\\text2sql-agent\\runs\\dev_smoke\\predictions.txt",
+  "gold_file": "C:\\Users\\12240\\Desktop\\databasePJ\\text2sql-agent\\runs\\dev_smoke\\gold.txt",
+  "records_file": "C:\\Users\\12240\\Desktop\\databasePJ\\text2sql-agent\\runs\\dev_smoke\\records.json",
+  "evaluation": {
+    "command": [
+      "D:\\miniconda3\\python.exe",
+      "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\evaluation.py",
+      "--gold",
+      "C:\\Users\\12240\\Desktop\\databasePJ\\text2sql-agent\\runs\\dev_smoke\\gold.txt",
+      "--pred",
+      "C:\\Users\\12240\\Desktop\\databasePJ\\text2sql-agent\\runs\\dev_smoke\\predictions.txt",
+      "--db",
+      "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database",
+      "--table",
+      "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\tables.json",
+      "--etype",
+      "all"
+    ],
+    "returncode": 0,
+    "stdout_file": "C:\\Users\\12240\\Desktop\\databasePJ\\text2sql-agent\\runs\\dev_smoke\\evaluation_stdout.txt",
+    "stderr_file": null
+  }
+}

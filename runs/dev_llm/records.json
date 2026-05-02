@@ -1,0 +1,2893 @@
+[
+  {
+    "index": 0,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "How many singers do we have?",
+    "gold_query": "SELECT count(*) FROM singer",
+    "predicted_sql": "SELECT COUNT(*) FROM singer",
+    "routing": {
+      "route": "direct",
+      "reason": "Simple COUNT on a single table, no joins or filtering needed",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Simple COUNT on a single table, no joins or filtering needed\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT COUNT(*) FROM singer",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT COUNT(*) FROM singer"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT COUNT(*) FROM singer",
+      "rows": [
+        [
+          6
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "plan": {
+      "question": "How many singers do we have?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Simple COUNT on a single table, no joins or filtering needed",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Simple COUNT on a single table, no joins or filtering needed\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT COUNT(*) FROM singer",
+            "referenced_tables": [
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT COUNT(*) FROM singer",
+            "row_count": 1,
+            "rows_preview": [
+              [
+                6
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "How many singers do we have?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 1,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the total number of singers?",
+    "gold_query": "SELECT count(*) FROM singer",
+    "predicted_sql": "SELECT COUNT(*) FROM singer",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table aggregation (COUNT on singer) with no joins or subqueries.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation (COUNT on singer) with no joins or subqueries.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT COUNT(*) FROM singer",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT COUNT(*) FROM singer"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT COUNT(*) FROM singer",
+      "rows": [
+        [
+          6
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "plan": {
+      "question": "What is the total number of singers?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table aggregation (COUNT on singer) with no joins or subqueries.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation (COUNT on singer) with no joins or subqueries.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT COUNT(*) FROM singer",
+            "referenced_tables": [
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT COUNT(*) FROM singer",
+            "row_count": 1,
+            "rows_preview": [
+              [
+                6
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What is the total number of singers?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 2,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+    "gold_query": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+    "predicted_sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+    "routing": {
+      "route": "direct",
+      "reason": "Simple single-table SELECT with ORDER BY",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Simple single-table SELECT with ORDER BY\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC;"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+      "rows": [
+        [
+          "Joe Sharp",
+          "Netherlands",
+          52
+        ],
+        [
+          "John Nizinik",
+          "France",
+          43
+        ],
+        [
+          "Rose White",
+          "France",
+          41
+        ],
+        [
+          "Timbaland",
+          "United States",
+          32
+        ],
+        [
+          "Justin Brown",
+          "France",
+          29
+        ],
+        [
+          "Tribal King",
+          "France",
+          25
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 6 row(s)."
+    },
+    "plan": {
+      "question": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Simple single-table SELECT with ORDER BY",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Simple single-table SELECT with ORDER BY\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+            "referenced_tables": [
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+            "row_count": 6,
+            "rows_preview": [
+              [
+                "Joe Sharp",
+                "Netherlands",
+                52
+              ],
+              [
+                "John Nizinik",
+                "France",
+                43
+              ],
+              [
+                "Rose White",
+                "France",
+                41
+              ],
+              [
+                "Timbaland",
+                "United States",
+                32
+              ],
+              [
+                "Justin Brown",
+                "France",
+                29
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 3,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are the names, countries, and ages for every singer in descending order of age?",
+    "gold_query": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+    "predicted_sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table selection with ordering, no joins or subqueries needed.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table selection with ordering, no joins or subqueries needed.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+      "rows": [
+        [
+          "Joe Sharp",
+          "Netherlands",
+          52
+        ],
+        [
+          "John Nizinik",
+          "France",
+          43
+        ],
+        [
+          "Rose White",
+          "France",
+          41
+        ],
+        [
+          "Timbaland",
+          "United States",
+          32
+        ],
+        [
+          "Justin Brown",
+          "France",
+          29
+        ],
+        [
+          "Tribal King",
+          "France",
+          25
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 6 row(s)."
+    },
+    "plan": {
+      "question": "What are the names, countries, and ages for every singer in descending order of age?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table selection with ordering, no joins or subqueries needed.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table selection with ordering, no joins or subqueries needed.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+            "referenced_tables": [
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+            "row_count": 6,
+            "rows_preview": [
+              [
+                "Joe Sharp",
+                "Netherlands",
+                52
+              ],
+              [
+                "John Nizinik",
+                "France",
+                43
+              ],
+              [
+                "Rose White",
+                "France",
+                41
+              ],
+              [
+                "Timbaland",
+                "United States",
+                32
+              ],
+              [
+                "Justin Brown",
+                "France",
+                29
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What are the names, countries, and ages for every singer in descending order of age?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 4,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the average, minimum, and maximum age of all singers from France?",
+    "gold_query": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+    "predicted_sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table aggregation with simple filter on Country requires no joins or complex logic.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation with simple filter on Country requires no joins or complex logic.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+      "rows": [
+        [
+          34.5,
+          25,
+          43
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "plan": {
+      "question": "What is the average, minimum, and maximum age of all singers from France?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table aggregation with simple filter on Country requires no joins or complex logic.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation with simple filter on Country requires no joins or complex logic.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+            "referenced_tables": [
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+            "row_count": 1,
+            "rows_preview": [
+              [
+                34.5,
+                25,
+                43
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What is the average, minimum, and maximum age of all singers from France?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 5,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the average, minimum, and maximum age for all French singers?",
+    "gold_query": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+    "predicted_sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table aggregation (AVG, MIN, MAX) with a simple country filter.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation (AVG, MIN, MAX) with a simple country filter.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France';"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+      "rows": [
+        [
+          34.5,
+          25,
+          43
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "plan": {
+      "question": "What is the average, minimum, and maximum age for all French singers?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table aggregation (AVG, MIN, MAX) with a simple country filter.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation (AVG, MIN, MAX) with a simple country filter.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+            "referenced_tables": [
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+            "row_count": 1,
+            "rows_preview": [
+              [
+                34.5,
+                25,
+                43
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What is the average, minimum, and maximum age for all French singers?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 6,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "Show the name and the release year of the song by the youngest singer.",
+    "gold_query": "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1",
+    "predicted_sql": "SELECT Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table query with aggregation (min Age) to retrieve song details from the singer table, no joins needed.",
+      "confidence": 0.93,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table query with aggregation (min Age) to retrieve song details from the singer table, no joins needed.\",\n  \"confidence\": 0.93,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer);"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)",
+      "rows": [
+        [
+          "Tribal King",
+          "2016"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "plan": {
+      "question": "Show the name and the release year of the song by the youngest singer.",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table query with aggregation (min Age) to retrieve song details from the singer table, no joins needed.",
+            "confidence": 0.93,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table query with aggregation (min Age) to retrieve song details from the singer table, no joins needed.\",\n  \"confidence\": 0.93,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)",
+            "referenced_tables": [
+              "singer",
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)",
+            "row_count": 1,
+            "rows_preview": [
+              [
+                "Tribal King",
+                "2016"
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "Show the name and the release year of the song by the youngest singer.",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 7,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are the names and release years for all the songs of the youngest singer?",
+    "gold_query": "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1",
+    "predicted_sql": "SELECT singer.Song_Name, singer.Song_release_year FROM singer WHERE singer.Age = (SELECT MIN(singer.Age) FROM singer)",
+    "routing": {
+      "route": "pipeline",
+      "reason": "Multiple relevant tables were retrieved, so join-aware planning is safer.",
+      "confidence": 0.75,
+      "relevant_tables": [
+        "singer",
+        "singer_in_concert"
+      ],
+      "llm_raw_response": null
+    },
+    "sql_candidate": {
+      "sql": "SELECT singer.Song_Name, singer.Song_release_year FROM singer WHERE singer.Age = (SELECT MIN(singer.Age) FROM singer)",
+      "rationale": "Nested query to find songs of the youngest singer by matching age to the minimum age in the table.",
+      "llm_raw_response": "{\n  \"sql\": \"SELECT singer.Song_Name, singer.Song_release_year FROM singer WHERE singer.Age = (SELECT MIN(singer.Age) FROM singer)\",\n  \"rationale\": \"Nested query to find songs of the youngest singer by matching age to the minimum age in the table.\"\n}"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT singer.Song_Name, singer.Song_release_year FROM singer WHERE singer.Age = (SELECT MIN(singer.Age) FROM singer)",
+      "rows": [
+        [
+          "Love",
+          "2016"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "plan": {
+      "question": "What are the names and release years for all the songs of the youngest singer?",
+      "llm_raw_response": "{\n  \"complexity_label\": \"NESTED\",\n  \"sub_questions\": [\"Find the minimum age among all singers.\"],\n  \"selected_tables\": [\"singer\"],\n  \"selected_columns\": [\"singer.Song_Name\", \"singer.Song_release_year\", \"singer.Age\"],\n  \"aggregation\": \"min\",\n  \"order_by\": null,\n  \"ordering_target\": null,\n  \"ordering_direction\": null,\n  \"limit_value\": null,\n  \"nested_strategy\": \"candidate_subquery\"\n}",
+      "complexity_label": "NESTED",
+      "sub_questions": [
+        "Find the minimum age among all singers."
+      ],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [
+        "singer.Song_Name",
+        "singer.Song_release_year",
+        "singer.Age"
+      ],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": "min",
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": "candidate_subquery",
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "pipeline",
+            "reason": "Multiple relevant tables were retrieved, so join-aware planning is safer.",
+            "confidence": 0.75,
+            "relevant_tables": [
+              "singer",
+              "singer_in_concert"
+            ],
+            "llm_raw_response": null
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Retrieve schema and value evidence from the retrieval pool before planning.",
+          "action": "retrieve_context",
+          "status": "success",
+          "result": {
+            "schema_hits": [
+              {
+                "item_id": "column:singer.Age",
+                "item_type": "column",
+                "table": "singer",
+                "column": "Age",
+                "score": 1.2
+              },
+              {
+                "item_id": "column:singer.Country",
+                "item_type": "column",
+                "table": "singer",
+                "column": "Country",
+                "score": 1.2
+              },
+              {
+                "item_id": "column:singer.Is_male",
+                "item_type": "column",
+                "table": "singer",
+                "column": "Is_male",
+                "score": 1.2
+              },
+              {
+                "item_id": "column:singer.Name",
+                "item_type": "column",
+                "table": "singer",
+                "column": "Name",
+                "score": 1.2
+              },
+              {
+                "item_id": "column:singer.Singer_ID",
+                "item_type": "column",
+                "table": "singer",
+                "column": "Singer_ID",
+                "score": 1.2
+              },
+              {
+                "item_id": "column:singer.Song_Name",
+                "item_type": "column",
+                "table": "singer",
+                "column": "Song_Name",
+                "score": 1.2
+              },
+              {
+                "item_id": "column:singer.Song_release_year",
+                "item_type": "column",
+                "table": "singer",
+                "column": "Song_release_year",
+                "score": 1.2
+              },
+              {
+                "item_id": "fk:singer_in_concert.Singer_ID=singer.Singer_ID",
+                "item_type": "foreign_key",
+                "table": "singer_in_concert",
+                "column": "Singer_ID",
+                "score": 1.1
+              }
+            ],
+            "value_hits": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Matched candidate tables from the question.",
+          "action": "use_direct_table_matches",
+          "status": "success",
+          "result": {
+            "selected_tables": [
+              "singer"
+            ]
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Inspect the primary candidate table before drafting SQL.",
+          "action": "describe_table(singer)",
+          "status": "success",
+          "result": {
+            "table": "singer",
+            "columns": [
+              "Singer_ID",
+              "Name",
+              "Country",
+              "Song_Name",
+              "Song_release_year",
+              "Age",
+              "Is_male"
+            ],
+            "primary_keys": [
+              "Singer_ID"
+            ],
+            "foreign_keys": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Classify the question into an execution pattern inspired by DIN-SQL.",
+          "action": "classify_complexity",
+          "status": "success",
+          "result": {
+            "complexity_label": "NESTED",
+            "sub_questions": [
+              "Find the intermediate result over singer needed to answer: What are the names and release years for all the songs of the youngest singer"
+            ]
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "The question suggests aggregation.",
+          "action": "set_aggregation",
+          "status": "success",
+          "result": {
+            "aggregation": "auto"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "The question likely requires nested logic.",
+          "action": "set_nested_strategy",
+          "status": "success",
+          "result": {
+            "nested_strategy": "candidate_subquery",
+            "set_operation": null,
+            "subquery_goal": null
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Refine the query plan with the language model using schema and decomposition context.",
+          "action": "llm_plan_refinement",
+          "status": "success",
+          "result": {
+            "complexity_label": "NESTED",
+            "sub_questions": [
+              "Find the minimum age among all singers."
+            ],
+            "selected_tables": [
+              "singer"
+            ],
+            "selected_columns": [
+              "singer.Song_Name",
+              "singer.Song_release_year",
+              "singer.Age"
+            ],
+            "aggregation": "min",
+            "order_by": null,
+            "ordering_target": null,
+            "ordering_direction": null,
+            "limit_value": null,
+            "nested_strategy": "candidate_subquery"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT singer.Song_Name, singer.Song_release_year FROM singer WHERE singer.Age = (SELECT MIN(singer.Age) FROM singer)",
+            "referenced_tables": [
+              "singer",
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT singer.Song_Name, singer.Song_release_year FROM singer WHERE singer.Age = (SELECT MIN(singer.Age) FROM singer)",
+            "row_count": 1,
+            "rows_preview": [
+              [
+                "Love",
+                "2016"
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What are the names and release years for all the songs of the youngest singer?",
+      "intent": "text_to_sql",
+      "llm_raw_response": "{\n  \"intent\": \"text_to_sql\",\n  \"candidate_tables\": [\"singer\"],\n  \"candidate_columns\": [\"singer.Song_Name\", \"singer.Song_release_year\", \"singer.Age\"],\n  \"filters\": [],\n  \"requires_aggregation\": true,\n  \"requires_ordering\": false,\n  \"requires_nested\": true\n}",
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [
+        "singer.Song_Name",
+        "singer.Song_release_year",
+        "singer.Age"
+      ],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": true,
+      "requires_ordering": false,
+      "requires_nested": true,
+      "notes": [
+        "LLM decomposition applied."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 8,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are all distinct countries where singers above age 20 are from?",
+    "gold_query": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+    "predicted_sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table selection with filtering and distinct projection is straightforward.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table selection with filtering and distinct projection is straightforward.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT DISTINCT Country FROM singer WHERE Age > 20"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+      "rows": [
+        [
+          "Netherlands"
+        ],
+        [
+          "United States"
+        ],
+        [
+          "France"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 3 row(s)."
+    },
+    "plan": {
+      "question": "What are all distinct countries where singers above age 20 are from?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table selection with filtering and distinct projection is straightforward.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table selection with filtering and distinct projection is straightforward.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+            "referenced_tables": [
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+            "row_count": 3,
+            "rows_preview": [
+              [
+                "Netherlands"
+              ],
+              [
+                "United States"
+              ],
+              [
+                "France"
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What are all distinct countries where singers above age 20 are from?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 9,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are  the different countries with singers above age 20?",
+    "gold_query": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+    "predicted_sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+    "routing": {
+      "route": "direct",
+      "reason": "Simple DISTINCT query on singer table with age condition.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Simple DISTINCT query on singer table with age condition.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT DISTINCT Country FROM singer WHERE Age > 20;"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+      "rows": [
+        [
+          "Netherlands"
+        ],
+        [
+          "United States"
+        ],
+        [
+          "France"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 3 row(s)."
+    },
+    "plan": {
+      "question": "What are  the different countries with singers above age 20?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Simple DISTINCT query on singer table with age condition.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Simple DISTINCT query on singer table with age condition.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+            "referenced_tables": [
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+            "row_count": 3,
+            "rows_preview": [
+              [
+                "Netherlands"
+              ],
+              [
+                "United States"
+              ],
+              [
+                "France"
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What are  the different countries with singers above age 20?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 10,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "Show all countries and the number of singers in each country.",
+    "gold_query": "SELECT country ,  count(*) FROM singer GROUP BY country",
+    "predicted_sql": "SELECT Country, COUNT(*) AS num_singers FROM singer GROUP BY Country",
+    "routing": {
+      "route": "direct",
+      "reason": "Simple COUNT aggregation on singer table, grouped by country. No joins or subqueries needed.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Simple COUNT aggregation on singer table, grouped by country. No joins or subqueries needed.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT Country, COUNT(*) AS num_singers FROM singer GROUP BY Country",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT Country, COUNT(*) AS num_singers FROM singer GROUP BY Country"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Country, COUNT(*) AS num_singers FROM singer GROUP BY Country",
+      "rows": [
+        [
+          "France",
+          4
+        ],
+        [
+          "Netherlands",
+          1
+        ],
+        [
+          "United States",
+          1
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 3 row(s)."
+    },
+    "plan": {
+      "question": "Show all countries and the number of singers in each country.",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Simple COUNT aggregation on singer table, grouped by country. No joins or subqueries needed.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Simple COUNT aggregation on singer table, grouped by country. No joins or subqueries needed.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT Country, COUNT(*) AS num_singers FROM singer GROUP BY Country",
+            "referenced_tables": [
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT Country, COUNT(*) AS num_singers FROM singer GROUP BY Country",
+            "row_count": 3,
+            "rows_preview": [
+              [
+                "France",
+                4
+              ],
+              [
+                "Netherlands",
+                1
+              ],
+              [
+                "United States",
+                1
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "Show all countries and the number of singers in each country.",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 11,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "How many singers are from each country?",
+    "gold_query": "SELECT country ,  count(*) FROM singer GROUP BY country",
+    "predicted_sql": "SELECT Country, COUNT(DISTINCT Singer_ID) AS num_singers FROM singer GROUP BY Country",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table aggregation (COUNT GROUP BY Country) with no joins or complex logic.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation (COUNT GROUP BY Country) with no joins or complex logic.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT Country, COUNT(DISTINCT Singer_ID) AS num_singers FROM singer GROUP BY Country",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT Country, COUNT(DISTINCT Singer_ID) AS num_singers FROM singer GROUP BY Country;"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Country, COUNT(DISTINCT Singer_ID) AS num_singers FROM singer GROUP BY Country",
+      "rows": [
+        [
+          "France",
+          4
+        ],
+        [
+          "Netherlands",
+          1
+        ],
+        [
+          "United States",
+          1
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 3 row(s)."
+    },
+    "plan": {
+      "question": "How many singers are from each country?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table aggregation (COUNT GROUP BY Country) with no joins or complex logic.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation (COUNT GROUP BY Country) with no joins or complex logic.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT Country, COUNT(DISTINCT Singer_ID) AS num_singers FROM singer GROUP BY Country",
+            "referenced_tables": [
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT Country, COUNT(DISTINCT Singer_ID) AS num_singers FROM singer GROUP BY Country",
+            "row_count": 3,
+            "rows_preview": [
+              [
+                "France",
+                4
+              ],
+              [
+                "Netherlands",
+                1
+              ],
+              [
+                "United States",
+                1
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "How many singers are from each country?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 12,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "List all song names by singers above the average age.",
+    "gold_query": "SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)",
+    "predicted_sql": "SELECT singer.Song_Name FROM singer WHERE singer.Age > (SELECT AVG(singer.Age) FROM singer)",
+    "routing": {
+      "route": "pipeline",
+      "reason": "Requires computing average age with a subquery to filter singers above that average.",
+      "confidence": 0.9,
+      "relevant_tables": [
+        "singer"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"pipeline\",\n  \"reason\": \"Requires computing average age with a subquery to filter singers above that average.\",\n  \"confidence\": 0.9,\n  \"relevant_tables\": [\"singer\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT singer.Song_Name FROM singer WHERE singer.Age > (SELECT AVG(singer.Age) FROM singer)",
+      "rationale": "Single-table nested query using a subquery to compute the average age, then filtering singers above that average and returning their song names.",
+      "llm_raw_response": "{\n  \"sql\": \"SELECT singer.Song_Name FROM singer WHERE singer.Age > (SELECT AVG(singer.Age) FROM singer)\",\n  \"rationale\": \"Single-table nested query using a subquery to compute the average age, then filtering singers above that average and returning their song names.\"\n}"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT singer.Song_Name FROM singer WHERE singer.Age > (SELECT AVG(singer.Age) FROM singer)",
+      "rows": [
+        [
+          "You"
+        ],
+        [
+          "Sun"
+        ],
+        [
+          "Gentleman"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 3 row(s)."
+    },
+    "plan": {
+      "question": "List all song names by singers above the average age.",
+      "llm_raw_response": "{\n  \"complexity_label\": \"NESTED\",\n  \"sub_questions\": [\"Find the average age of all singers.\"],\n  \"selected_tables\": [\"singer\"],\n  \"selected_columns\": [\"singer.Song_Name\", \"singer.Age\"],\n  \"aggregation\": null,\n  \"order_by\": null,\n  \"ordering_target\": null,\n  \"ordering_direction\": null,\n  \"limit_value\": null,\n  \"nested_strategy\": \"candidate_subquery\"\n}",
+      "complexity_label": "NESTED",
+      "sub_questions": [
+        "Find the average age of all singers."
+      ],
+      "selected_tables": [
+        "singer"
+      ],
+      "selected_columns": [
+        "singer.Song_Name",
+        "singer.Age"
+      ],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": "auto",
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": "candidate_subquery",
+      "set_operation": null,
+      "subquery_goal": "aggregate_comparison",
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "pipeline",
+            "reason": "Requires computing average age with a subquery to filter singers above that average.",
+            "confidence": 0.9,
+            "relevant_tables": [
+              "singer"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"pipeline\",\n  \"reason\": \"Requires computing average age with a subquery to filter singers above that average.\",\n  \"confidence\": 0.9,\n  \"relevant_tables\": [\"singer\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Retrieve schema and value evidence from the retrieval pool before planning.",
+          "action": "retrieve_context",
+          "status": "success",
+          "result": {
+            "schema_hits": [
+              {
+                "item_id": "column:singer.Age",
+                "item_type": "column",
+                "table": "singer",
+                "column": "Age",
+                "score": 1.2
+              },
+              {
+                "item_id": "column:stadium.Average",
+                "item_type": "column",
+                "table": "stadium",
+                "column": "Average",
+                "score": 1.2
+              },
+              {
+                "item_id": "table:singer",
+                "item_type": "table",
+                "table": "singer",
+                "column": null,
+                "score": 1.0
+              },
+              {
+                "item_id": "table:stadium",
+                "item_type": "table",
+                "table": "stadium",
+                "column": null,
+                "score": 1.0
+              }
+            ],
+            "value_hits": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Matched candidate tables from the question.",
+          "action": "use_direct_table_matches",
+          "status": "success",
+          "result": {
+            "selected_tables": [
+              "singer"
+            ]
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Inspect the primary candidate table before drafting SQL.",
+          "action": "describe_table(singer)",
+          "status": "success",
+          "result": {
+            "table": "singer",
+            "columns": [
+              "Singer_ID",
+              "Name",
+              "Country",
+              "Song_Name",
+              "Song_release_year",
+              "Age",
+              "Is_male"
+            ],
+            "primary_keys": [
+              "Singer_ID"
+            ],
+            "foreign_keys": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Classify the question into an execution pattern inspired by DIN-SQL.",
+          "action": "classify_complexity",
+          "status": "success",
+          "result": {
+            "complexity_label": "NESTED",
+            "sub_questions": [
+              "Find the aggregate reference quantity needed to answer: List all song names by singers above the average age."
+            ]
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "The question suggests aggregation.",
+          "action": "set_aggregation",
+          "status": "success",
+          "result": {
+            "aggregation": "auto"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "The question likely requires nested logic.",
+          "action": "set_nested_strategy",
+          "status": "success",
+          "result": {
+            "nested_strategy": "candidate_subquery",
+            "set_operation": null,
+            "subquery_goal": "aggregate_comparison"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Refine the query plan with the language model using schema and decomposition context.",
+          "action": "llm_plan_refinement",
+          "status": "success",
+          "result": {
+            "complexity_label": "NESTED",
+            "sub_questions": [
+              "Find the average age of all singers."
+            ],
+            "selected_tables": [
+              "singer"
+            ],
+            "selected_columns": [
+              "singer.Song_Name",
+              "singer.Age"
+            ],
+            "aggregation": "auto",
+            "order_by": null,
+            "ordering_target": null,
+            "ordering_direction": null,
+            "limit_value": null,
+            "nested_strategy": "candidate_subquery"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT singer.Song_Name FROM singer WHERE singer.Age > (SELECT AVG(singer.Age) FROM singer)",
+            "referenced_tables": [
+              "singer",
+              "singer"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT singer.Song_Name FROM singer WHERE singer.Age > (SELECT AVG(singer.Age) FROM singer)",
+            "row_count": 3,
+            "rows_preview": [
+              [
+                "You"
+              ],
+              [
+                "Sun"
+              ],
+              [
+                "Gentleman"
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "List all song names by singers above the average age.",
+      "intent": "text_to_sql",
+      "llm_raw_response": "{\n  \"intent\": \"text_to_sql\",\n  \"candidate_tables\": [\"singer\"],\n  \"candidate_columns\": [\"singer.Song_Name\", \"singer.Age\"],\n  \"filters\": [],\n  \"requires_aggregation\": true,\n  \"requires_ordering\": false,\n  \"requires_nested\": true\n}",
+      "candidate_tables": [
+        "singer"
+      ],
+      "candidate_columns": [
+        "singer.Song_Name",
+        "singer.Age"
+      ],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": true,
+      "requires_ordering": false,
+      "requires_nested": true,
+      "notes": [
+        "LLM decomposition applied."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 13,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are all the song names by singers who are older than average?",
+    "gold_query": "SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)",
+    "predicted_sql": "SELECT Name FROM stadium WHERE Average > (SELECT AVG(Average) FROM stadium)",
+    "routing": {
+      "route": "direct",
+      "reason": "The question looks like a single-table or lightweight aggregation/ranking task.",
+      "confidence": 0.7,
+      "relevant_tables": [
+        "stadium"
+      ],
+      "llm_raw_response": null
+    },
+    "sql_candidate": {
+      "sql": "SELECT Name FROM stadium WHERE Average > (SELECT AVG(Average) FROM stadium)",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT Name FROM stadium WHERE Average > (SELECT AVG(Average) FROM stadium);"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Name FROM stadium WHERE Average > (SELECT AVG(Average) FROM stadium)",
+      "rows": [
+        [
+          "Stark's Park"
+        ],
+        [
+          "Somerset Park"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 2 row(s)."
+    },
+    "plan": {
+      "question": "What are all the song names by singers who are older than average?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "stadium"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "The question looks like a single-table or lightweight aggregation/ranking task.",
+            "confidence": 0.7,
+            "relevant_tables": [
+              "stadium"
+            ],
+            "llm_raw_response": null
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT Name FROM stadium WHERE Average > (SELECT AVG(Average) FROM stadium)",
+            "referenced_tables": [
+              "stadium",
+              "stadium"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT Name FROM stadium WHERE Average > (SELECT AVG(Average) FROM stadium)",
+            "row_count": 2,
+            "rows_preview": [
+              [
+                "Stark's Park"
+              ],
+              [
+                "Somerset Park"
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What are all the song names by singers who are older than average?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "stadium"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 14,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "Show location and name for all stadiums with a capacity between 5000 and 10000.",
+    "gold_query": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+    "predicted_sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table filter with BETWEEN condition requires no joins or subqueries.",
+      "confidence": 0.98,
+      "relevant_tables": [
+        "stadium"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table filter with BETWEEN condition requires no joins or subqueries.\",\n  \"confidence\": 0.98,\n  \"relevant_tables\": [\"stadium\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000;"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+      "rows": [],
+      "error": null,
+      "summary": "Execution succeeded with 0 row(s)."
+    },
+    "plan": {
+      "question": "Show location and name for all stadiums with a capacity between 5000 and 10000.",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "stadium"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table filter with BETWEEN condition requires no joins or subqueries.",
+            "confidence": 0.98,
+            "relevant_tables": [
+              "stadium"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table filter with BETWEEN condition requires no joins or subqueries.\",\n  \"confidence\": 0.98,\n  \"relevant_tables\": [\"stadium\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+            "referenced_tables": [
+              "stadium"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+            "row_count": 0,
+            "rows_preview": []
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "Show location and name for all stadiums with a capacity between 5000 and 10000.",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "stadium"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 15,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are the locations and names of all stations with capacity between 5000 and 10000?",
+    "gold_query": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+    "predicted_sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table selection with a range filter, no joins or nesting required.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "stadium"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table selection with a range filter, no joins or nesting required.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"stadium\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+      "rows": [],
+      "error": null,
+      "summary": "Execution succeeded with 0 row(s)."
+    },
+    "plan": {
+      "question": "What are the locations and names of all stations with capacity between 5000 and 10000?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "stadium"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table selection with a range filter, no joins or nesting required.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "stadium"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table selection with a range filter, no joins or nesting required.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"stadium\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+            "referenced_tables": [
+              "stadium"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+            "row_count": 0,
+            "rows_preview": []
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What are the locations and names of all stations with capacity between 5000 and 10000?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "stadium"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 16,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the maximum capacity and the average of all stadiums ?",
+    "gold_query": "select max(capacity), average from stadium",
+    "predicted_sql": "SELECT MAX(Capacity), AVG(Capacity) FROM stadium",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table aggregation with MAX and AVG requires no joins or subqueries.",
+      "confidence": 0.92,
+      "relevant_tables": [
+        "stadium"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation with MAX and AVG requires no joins or subqueries.\",\n  \"confidence\": 0.92,\n  \"relevant_tables\": [\"stadium\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT MAX(Capacity), AVG(Capacity) FROM stadium",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT MAX(Capacity), AVG(Capacity) FROM stadium"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT MAX(Capacity), AVG(Capacity) FROM stadium",
+      "rows": [
+        [
+          52500,
+          10621.666666666666
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "plan": {
+      "question": "What is the maximum capacity and the average of all stadiums ?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "stadium"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table aggregation with MAX and AVG requires no joins or subqueries.",
+            "confidence": 0.92,
+            "relevant_tables": [
+              "stadium"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation with MAX and AVG requires no joins or subqueries.\",\n  \"confidence\": 0.92,\n  \"relevant_tables\": [\"stadium\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT MAX(Capacity), AVG(Capacity) FROM stadium",
+            "referenced_tables": [
+              "stadium"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT MAX(Capacity), AVG(Capacity) FROM stadium",
+            "row_count": 1,
+            "rows_preview": [
+              [
+                52500,
+                10621.666666666666
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What is the maximum capacity and the average of all stadiums ?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "stadium"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 17,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the average and maximum capacities for all stadiums ?",
+    "gold_query": "select avg(capacity) ,  max(capacity) from stadium",
+    "predicted_sql": "SELECT AVG(Capacity), MAX(Capacity) FROM stadium",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table aggregation (AVG and MAX) on a single column with no joins or subqueries.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "stadium"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation (AVG and MAX) on a single column with no joins or subqueries.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"stadium\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT AVG(Capacity), MAX(Capacity) FROM stadium",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT AVG(Capacity), MAX(Capacity) FROM stadium"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT AVG(Capacity), MAX(Capacity) FROM stadium",
+      "rows": [
+        [
+          10621.666666666666,
+          52500
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "plan": {
+      "question": "What is the average and maximum capacities for all stadiums ?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "stadium"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table aggregation (AVG and MAX) on a single column with no joins or subqueries.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "stadium"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation (AVG and MAX) on a single column with no joins or subqueries.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"stadium\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT AVG(Capacity), MAX(Capacity) FROM stadium",
+            "referenced_tables": [
+              "stadium"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT AVG(Capacity), MAX(Capacity) FROM stadium",
+            "row_count": 1,
+            "rows_preview": [
+              [
+                10621.666666666666,
+                52500
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What is the average and maximum capacities for all stadiums ?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "stadium"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 18,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the name and capacity for the stadium with highest average attendance?",
+    "gold_query": "SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1",
+    "predicted_sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table query on stadium with ORDER BY Average DESC LIMIT 1; no joins or nested logic required.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "stadium"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table query on stadium with ORDER BY Average DESC LIMIT 1; no joins or nested logic required.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"stadium\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+      "rows": [
+        [
+          "Stark's Park",
+          10104
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "plan": {
+      "question": "What is the name and capacity for the stadium with highest average attendance?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "stadium"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table query on stadium with ORDER BY Average DESC LIMIT 1; no joins or nested logic required.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "stadium"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table query on stadium with ORDER BY Average DESC LIMIT 1; no joins or nested logic required.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"stadium\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+            "referenced_tables": [
+              "stadium"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+            "row_count": 1,
+            "rows_preview": [
+              [
+                "Stark's Park",
+                10104
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What is the name and capacity for the stadium with highest average attendance?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "stadium"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  },
+  {
+    "index": 19,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the name and capacity for the stadium with the highest average attendance?",
+    "gold_query": "SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1",
+    "predicted_sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+    "routing": {
+      "route": "direct",
+      "reason": "Single-table aggregation to find stadium with max average attendance.",
+      "confidence": 0.95,
+      "relevant_tables": [
+        "stadium"
+      ],
+      "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation to find stadium with max average attendance.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"stadium\"]\n}"
+    },
+    "sql_candidate": {
+      "sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+      "rationale": "Generated through the direct routing path.",
+      "llm_raw_response": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1"
+    },
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+      "rows": [
+        [
+          "Stark's Park",
+          10104
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "plan": {
+      "question": "What is the name and capacity for the stadium with the highest average attendance?",
+      "llm_raw_response": null,
+      "complexity_label": null,
+      "sub_questions": [],
+      "selected_tables": [
+        "stadium"
+      ],
+      "selected_columns": [],
+      "join_path": [],
+      "filters": [],
+      "grounded_filters_data": [],
+      "aggregation": null,
+      "group_by": [],
+      "having": [],
+      "order_by": null,
+      "ordering_target": null,
+      "ordering_direction": null,
+      "limit_value": null,
+      "nested_strategy": null,
+      "set_operation": null,
+      "subquery_goal": null,
+      "react_trace": [
+        {
+          "thought": "Route the question before choosing the SQL generation path.",
+          "action": "route_question",
+          "status": "success",
+          "result": {
+            "route": "direct",
+            "reason": "Single-table aggregation to find stadium with max average attendance.",
+            "confidence": 0.95,
+            "relevant_tables": [
+              "stadium"
+            ],
+            "llm_raw_response": "{\n  \"route\": \"direct\",\n  \"reason\": \"Single-table aggregation to find stadium with max average attendance.\",\n  \"confidence\": 0.95,\n  \"relevant_tables\": [\"stadium\"]\n}"
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Validate the direct-route SQL draft against known schema before execution.",
+          "action": "validate_sql",
+          "status": "success",
+          "result": {
+            "normalized_sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+            "referenced_tables": [
+              "stadium"
+            ],
+            "ok": true,
+            "issues": []
+          },
+          "failure_reason": null
+        },
+        {
+          "thought": "Execute the SQL draft against the database.",
+          "action": "execute_sql",
+          "status": "success",
+          "result": {
+            "sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+            "row_count": 1,
+            "rows_preview": [
+              [
+                "Stark's Park",
+                10104
+              ]
+            ]
+          },
+          "failure_reason": null
+        }
+      ]
+    },
+    "decomposition": {
+      "raw_question": "What is the name and capacity for the stadium with the highest average attendance?",
+      "intent": "text_to_sql",
+      "llm_raw_response": null,
+      "candidate_tables": [
+        "stadium"
+      ],
+      "candidate_columns": [],
+      "filters": [],
+      "grounded_filters": [],
+      "requires_aggregation": false,
+      "requires_ordering": false,
+      "requires_nested": false,
+      "notes": [
+        "Skipped full decomposition because the routing agent chose the direct SQL path."
+      ]
+    },
+    "repair": null
+  }
+]

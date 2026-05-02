@@ -1,0 +1,580 @@
+[
+  {
+    "index": 0,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "How many singers do we have?",
+    "gold_query": "SELECT count(*) FROM singer",
+    "predicted_sql": "SELECT COUNT(*) FROM singer",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT COUNT(*) FROM singer",
+      "rows": [
+        [
+          6
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nHow many singers do we have?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT COUNT(*) FROM singer;"
+  },
+  {
+    "index": 1,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the total number of singers?",
+    "gold_query": "SELECT count(*) FROM singer",
+    "predicted_sql": "SELECT COUNT(*) FROM singer",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT COUNT(*) FROM singer",
+      "rows": [
+        [
+          6
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat is the total number of singers?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT COUNT(*) FROM singer;"
+  },
+  {
+    "index": 2,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "Show name, country, age for all singers ordered by age from the oldest to the youngest.",
+    "gold_query": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+    "predicted_sql": "SELECT Name, Country, Age\nFROM singer\nORDER BY Age DESC",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Name, Country, Age\nFROM singer\nORDER BY Age DESC",
+      "rows": [
+        [
+          "Joe Sharp",
+          "Netherlands",
+          52
+        ],
+        [
+          "John Nizinik",
+          "France",
+          43
+        ],
+        [
+          "Rose White",
+          "France",
+          41
+        ],
+        [
+          "Timbaland",
+          "United States",
+          32
+        ],
+        [
+          "Justin Brown",
+          "France",
+          29
+        ],
+        [
+          "Tribal King",
+          "France",
+          25
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 6 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nShow name, country, age for all singers ordered by age from the oldest to the youngest.\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "```sql\nSELECT Name, Country, Age\nFROM singer\nORDER BY Age DESC;\n```"
+  },
+  {
+    "index": 3,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are the names, countries, and ages for every singer in descending order of age?",
+    "gold_query": "SELECT name ,  country ,  age FROM singer ORDER BY age DESC",
+    "predicted_sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC",
+      "rows": [
+        [
+          "Joe Sharp",
+          "Netherlands",
+          52
+        ],
+        [
+          "John Nizinik",
+          "France",
+          43
+        ],
+        [
+          "Rose White",
+          "France",
+          41
+        ],
+        [
+          "Timbaland",
+          "United States",
+          32
+        ],
+        [
+          "Justin Brown",
+          "France",
+          29
+        ],
+        [
+          "Tribal King",
+          "France",
+          25
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 6 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat are the names, countries, and ages for every singer in descending order of age?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT Name, Country, Age FROM singer ORDER BY Age DESC;"
+  },
+  {
+    "index": 4,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the average, minimum, and maximum age of all singers from France?",
+    "gold_query": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+    "predicted_sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+      "rows": [
+        [
+          34.5,
+          25,
+          43
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat is the average, minimum, and maximum age of all singers from France?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France';"
+  },
+  {
+    "index": 5,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the average, minimum, and maximum age for all French singers?",
+    "gold_query": "SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country  =  'France'",
+    "predicted_sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'",
+      "rows": [
+        [
+          34.5,
+          25,
+          43
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat is the average, minimum, and maximum age for all French singers?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'"
+  },
+  {
+    "index": 6,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "Show the name and the release year of the song by the youngest singer.",
+    "gold_query": "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1",
+    "predicted_sql": "SELECT Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)",
+      "rows": [
+        [
+          "Tribal King",
+          "2016"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nShow the name and the release year of the song by the youngest singer.\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer);"
+  },
+  {
+    "index": 7,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are the names and release years for all the songs of the youngest singer?",
+    "gold_query": "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1",
+    "predicted_sql": "SELECT Song_Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Song_Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)",
+      "rows": [
+        [
+          "Love",
+          "2016"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat are the names and release years for all the songs of the youngest singer?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT Song_Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer);"
+  },
+  {
+    "index": 8,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are all distinct countries where singers above age 20 are from?",
+    "gold_query": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+    "predicted_sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+      "rows": [
+        [
+          "Netherlands"
+        ],
+        [
+          "United States"
+        ],
+        [
+          "France"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 3 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat are all distinct countries where singers above age 20 are from?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT DISTINCT Country FROM singer WHERE Age > 20;"
+  },
+  {
+    "index": 9,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are  the different countries with singers above age 20?",
+    "gold_query": "SELECT DISTINCT country FROM singer WHERE age  >  20",
+    "predicted_sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT DISTINCT Country FROM singer WHERE Age > 20",
+      "rows": [
+        [
+          "Netherlands"
+        ],
+        [
+          "United States"
+        ],
+        [
+          "France"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 3 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat are  the different countries with singers above age 20?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT DISTINCT Country FROM singer WHERE Age > 20;"
+  },
+  {
+    "index": 10,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "Show all countries and the number of singers in each country.",
+    "gold_query": "SELECT country ,  count(*) FROM singer GROUP BY country",
+    "predicted_sql": "SELECT Country, COUNT(*) AS number_of_singers FROM singer GROUP BY Country",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Country, COUNT(*) AS number_of_singers FROM singer GROUP BY Country",
+      "rows": [
+        [
+          "France",
+          4
+        ],
+        [
+          "Netherlands",
+          1
+        ],
+        [
+          "United States",
+          1
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 3 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nShow all countries and the number of singers in each country.\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT Country, COUNT(*) AS number_of_singers FROM singer GROUP BY Country"
+  },
+  {
+    "index": 11,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "How many singers are from each country?",
+    "gold_query": "SELECT country ,  count(*) FROM singer GROUP BY country",
+    "predicted_sql": "SELECT Country, COUNT(*) FROM singer GROUP BY Country",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Country, COUNT(*) FROM singer GROUP BY Country",
+      "rows": [
+        [
+          "France",
+          4
+        ],
+        [
+          "Netherlands",
+          1
+        ],
+        [
+          "United States",
+          1
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 3 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nHow many singers are from each country?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT Country, COUNT(*) FROM singer GROUP BY Country"
+  },
+  {
+    "index": 12,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "List all song names by singers above the average age.",
+    "gold_query": "SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)",
+    "predicted_sql": "SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer)",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer)",
+      "rows": [
+        [
+          "You"
+        ],
+        [
+          "Sun"
+        ],
+        [
+          "Gentleman"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 3 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nList all song names by singers above the average age.\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer);"
+  },
+  {
+    "index": 13,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are all the song names by singers who are older than average?",
+    "gold_query": "SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)",
+    "predicted_sql": "SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer)",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer)",
+      "rows": [
+        [
+          "You"
+        ],
+        [
+          "Sun"
+        ],
+        [
+          "Gentleman"
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 3 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat are all the song names by singers who are older than average?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer);"
+  },
+  {
+    "index": 14,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "Show location and name for all stadiums with a capacity between 5000 and 10000.",
+    "gold_query": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+    "predicted_sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+      "rows": [],
+      "error": null,
+      "summary": "Execution succeeded with 0 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nShow location and name for all stadiums with a capacity between 5000 and 10000.\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000;"
+  },
+  {
+    "index": 15,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What are the locations and names of all stations with capacity between 5000 and 10000?",
+    "gold_query": "SELECT LOCATION ,  name FROM stadium WHERE capacity BETWEEN 5000 AND 10000",
+    "predicted_sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000",
+      "rows": [],
+      "error": null,
+      "summary": "Execution succeeded with 0 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat are the locations and names of all stations with capacity between 5000 and 10000?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000;"
+  },
+  {
+    "index": 16,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the maximum capacity and the average of all stadiums ?",
+    "gold_query": "select max(capacity), average from stadium",
+    "predicted_sql": "SELECT MAX(Capacity), AVG(Capacity) FROM stadium",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT MAX(Capacity), AVG(Capacity) FROM stadium",
+      "rows": [
+        [
+          52500,
+          10621.666666666666
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat is the maximum capacity and the average of all stadiums ?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT MAX(Capacity), AVG(Capacity) FROM stadium"
+  },
+  {
+    "index": 17,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the average and maximum capacities for all stadiums ?",
+    "gold_query": "select avg(capacity) ,  max(capacity) from stadium",
+    "predicted_sql": "SELECT AVG(Capacity), MAX(Capacity) FROM stadium",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT AVG(Capacity), MAX(Capacity) FROM stadium",
+      "rows": [
+        [
+          10621.666666666666,
+          52500
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat is the average and maximum capacities for all stadiums ?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT AVG(Capacity), MAX(Capacity) FROM stadium;"
+  },
+  {
+    "index": 18,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the name and capacity for the stadium with highest average attendance?",
+    "gold_query": "SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1",
+    "predicted_sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+      "rows": [
+        [
+          "Stark's Park",
+          10104
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat is the name and capacity for the stadium with highest average attendance?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1;"
+  },
+  {
+    "index": 19,
+    "db_id": "concert_singer",
+    "db_path": "C:\\Users\\12240\\Desktop\\databasePJ\\spider\\spider\\database\\spider_data\\database\\concert_singer\\concert_singer.sqlite",
+    "question": "What is the name and capacity for the stadium with the highest average attendance?",
+    "gold_query": "SELECT name ,  capacity FROM stadium ORDER BY average DESC LIMIT 1",
+    "predicted_sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+    "execution": {
+      "ok": true,
+      "sql": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1",
+      "rows": [
+        [
+          "Stark's Park",
+          10104
+        ]
+      ],
+      "error": null,
+      "summary": "Execution succeeded with 1 row(s)."
+    },
+    "prompt": {
+      "system": "You are a Text-to-SQL model for Spider-style SQLite tasks. Return exactly one executable SQLite SQL query and nothing else. Do not return JSON. Do not return markdown. Do not explain your reasoning.",
+      "user": "Question:\nWhat is the name and capacity for the stadium with the highest average attendance?\n\nSchema summary:\nTable concert: columns=[concert_ID, concert_Name, Theme, Stadium_ID, Year]\nForeign keys for concert: [concert.Stadium_ID=stadium.Stadium_ID]\nTable singer: columns=[Singer_ID, Name, Country, Song_Name, Song_release_year, Age, Is_male]\nTable singer_in_concert: columns=[concert_ID, Singer_ID]\nForeign keys for singer_in_concert: [singer_in_concert.Singer_ID=singer.Singer_ID, singer_in_concert.concert_ID=concert.concert_ID]\nTable stadium: columns=[Stadium_ID, Location, Name, Capacity, Highest, Lowest, Average]\n\nForeign keys:\nconcert.Stadium_ID = stadium.Stadium_ID\nsinger_in_concert.Singer_ID = singer.Singer_ID\nsinger_in_concert.concert_ID = concert.concert_ID\n\nRules:\n- Output exactly one SQLite SELECT query\n- Use only tables and columns that exist in the schema\n- Follow the foreign keys when a join is required\n- Prefer Spider-style SQL without unnecessary aliases\n- If the question asks 'how many', prefer COUNT(*) unless a more specific count is clearly required"
+    },
+    "raw_response": "SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1;"
+  }
+]

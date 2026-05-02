@@ -1,0 +1,7 @@
+[
+  {
+    "db_id": "demo_db",
+    "question": "List student names",
+    "query": "SELECT student.name FROM student"
+  }
+]
