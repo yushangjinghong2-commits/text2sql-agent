@@ -1,0 +1,200 @@
+﻿SELECT COUNT(*) FROM singer
+SELECT COUNT(*) FROM singer
+SELECT Name, Country, Age FROM singer ORDER BY Age DESC
+SELECT Name, Country, Age FROM singer ORDER BY Age DESC
+SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'France'
+SELECT AVG(Age), MIN(Age), MAX(Age) FROM singer WHERE Country = 'French'
+SELECT Song_Name, Song_release_year FROM singer ORDER BY Age ASC LIMIT 1
+SELECT Song_Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)
+SELECT DISTINCT Country FROM singer WHERE Age > 20
+SELECT DISTINCT Country FROM singer WHERE Age > 20
+SELECT Country, COUNT(*) FROM singer GROUP BY Country
+SELECT Country, COUNT(*) FROM singer GROUP BY Country
+SELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer)
+SELECT song.name FROM song JOIN singer ON song.singer_id = singer.id WHERE singer.age > (SELECT AVG(age) FROM singer)
+SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000
+SELECT Location, Name FROM stadium WHERE Capacity BETWEEN 5000 AND 10000
+SELECT MAX(Capacity), AVG(Capacity) FROM stadium
+SELECT AVG(Capacity), MAX(Capacity) FROM stadium
+SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1
+SELECT Name, Capacity FROM stadium ORDER BY Average DESC LIMIT 1
+SELECT COUNT(*) FROM concert WHERE Year IN (2014, 2015)
+SELECT COUNT(*) FROM concert WHERE Year IN (2014, 2015)
+SELECT Name, COUNT(*) FROM stadium GROUP BY Name
+SELECT s.Name, COUNT(c.concert_ID) AS number_of_concerts FROM stadium s LEFT JOIN concert c ON s.Stadium_ID = c.Stadium_ID GROUP BY s.Stadium_ID, s.Name
+SELECT s.Name, s.Capacity FROM stadium s JOIN (SELECT Stadium_ID, COUNT(*) as cnt FROM concert WHERE Year >= 2014 GROUP BY Stadium_ID) c ON s.Stadium_ID = c.Stadium_ID WHERE c.cnt = (SELECT MAX(cnt) FROM (SELECT COUNT(*) as cnt FROM concert WHERE Year >= 2014 GROUP BY Stadium_ID) t)
+SELECT Name, Capacity FROM stadium ORDER BY Capacity DESC LIMIT 1
+SELECT Year, COUNT(*) AS concert_count FROM concert GROUP BY Year ORDER BY concert_count DESC LIMIT 1
+SELECT Year FROM concert GROUP BY Year ORDER BY COUNT(*) DESC LIMIT 1
+SELECT Name FROM stadium WHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert)
+SELECT Name FROM stadium LEFT JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID WHERE concert.concert_ID IS NULL
+SELECT Country FROM singer GROUP BY Country HAVING COUNT(CASE WHEN Age > 40 THEN 1 END) > 0 AND COUNT(CASE WHEN Age < 30 THEN 1 END) > 0
+SELECT DISTINCT Stadium_ID FROM concert WHERE Year != 2014
+SELECT DISTINCT Stadium_ID FROM concert WHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert WHERE Year = 2014)
+SELECT c.concert_Name, c.Theme, COUNT(s.Singer_ID) AS singer_count FROM concert c LEFT JOIN singer s ON c.concert_ID = s.concert_ID GROUP BY c.concert_ID, c.concert_Name, c.Theme
+SELECT concert.concert_Name, concert.Theme, COUNT(singer_in_concert.Singer_ID) AS number_of_singers FROM concert LEFT JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.concert_ID GROUP BY concert.concert_ID, concert.concert_Name, concert.Theme
+SELECT s.Name, COUNT(sc.concert_ID) AS number_of_concerts FROM singer s LEFT JOIN singer_in_concert sc ON s.Singer_ID = sc.Singer_ID GROUP BY s.Singer_ID, s.Name
+SELECT s.Name, COUNT(sc.concert_ID) FROM singer s JOIN singer_in_concert sc ON s.Singer_ID = sc.Singer_ID GROUP BY s.Singer_ID
+SELECT Name FROM singer
+
+SELECT Name, Country FROM singer WHERE Song_Name LIKE '%Hey%'
+SELECT DISTINCT Name, Country FROM singer WHERE Song_Name LIKE '%Hey%'
+SELECT s.Name, s.Location FROM stadium s JOIN concert c ON s.Stadium_ID = c.Stadium_ID WHERE c.Year IN (2014, 2015) GROUP BY s.Stadium_ID, s.Name, s.Location HAVING COUNT(DISTINCT c.Year) = 2
+SELECT s.stadium_name, s.location FROM stadium s INNER JOIN concert c1 ON s.stadium_id = c1.stadium_id AND c1.year = 2014 INNER JOIN concert c2 ON s.stadium_id = c2.stadium_id AND c2.year = 2015
+SELECT COUNT(*) FROM stadium WHERE Capacity = (SELECT MAX(Capacity) FROM stadium)
+SELECT COUNT(*) FROM stadium WHERE Capacity = (SELECT MAX(Capacity) FROM stadium)
+SELECT COUNT(*) FROM Pets WHERE weight > 10
+SELECT COUNT(*) FROM Pets WHERE weight > 10
+SELECT weight FROM Pets WHERE PetType = 'dog' ORDER BY pet_age ASC LIMIT 1
+SELECT weight FROM Pets WHERE PetType='dog' ORDER BY pet_age ASC LIMIT 1
+SELECT PetType, MAX(weight) FROM Pets GROUP BY PetType
+SELECT PetType, MAX(weight) FROM Pets GROUP BY PetType
+
+SELECT COUNT(*) FROM Student INNER JOIN Has_Pet ON Student.StuID = Has_Pet.StuID WHERE Student.Age > 20
+SELECT COUNT(DISTINCT Pets.PetID) FROM Pets JOIN Has_Pet ON Pets.PetID = Has_Pet.PetID JOIN Student ON Has_Pet.StuID = Student.StuID WHERE Pets.PetType = 'dog' AND Student.Sex = 'F'
+SELECT COUNT(*) FROM Pets WHERE PetType = 'dog'
+SELECT COUNT(DISTINCT PetType) FROM Pets
+SELECT COUNT(DISTINCT PetType) FROM Pets
+SELECT DISTINCT S.Fname FROM Student S JOIN Has_Pet H ON S.StuID = H.StuID JOIN Pets P ON H.PetID = P.PetID WHERE P.PetType IN ('cat', 'dog')
+SELECT Fname FROM Student
+SELECT StuID FROM Has_Pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType='cat') INTERSECT SELECT StuID FROM Has_Pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType='dog')
+SELECT h.StuID FROM Has_Pet h JOIN Pets p ON h.PetID = p.PetID WHERE p.PetType IN ('cat', 'dog') GROUP BY h.StuID HAVING COUNT(DISTINCT p.PetType) = 2
+SELECT Major, Age FROM Student
+SELECT Major, Age FROM Student
+SELECT StuID FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE PetType = 'cat')
+SELECT StuID FROM Has_Pet EXCEPT SELECT StuID FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE PetType = 'cat'
+SELECT Fname, Age FROM Student
+SELECT Fname FROM Student WHERE StuID IN (SELECT StuID FROM Pet WHERE PetType = 'dog') AND StuID NOT IN (SELECT StuID FROM Pet WHERE PetType = 'cat')
+SELECT PetType, weight FROM Pets ORDER BY pet_age ASC LIMIT 1
+SELECT PetType, weight FROM Pets ORDER BY pet_age LIMIT 1
+SELECT PetID, weight FROM Pets WHERE pet_age > 1
+SELECT PetID, weight FROM Pets WHERE pet_age > 1
+SELECT PetType, AVG(pet_age), MAX(pet_age) FROM Pets GROUP BY PetType
+SELECT PetType, AVG(pet_age) AS avg_age, MAX(pet_age) AS max_age FROM Pets GROUP BY PetType
+SELECT PetType, AVG(weight) FROM Pets GROUP BY PetType
+SELECT PetType, AVG(weight) FROM Pets GROUP BY PetType
+SELECT Fname, Age FROM Student
+SELECT DISTINCT s.FirstName, s.Age FROM Student s JOIN Has_Pet h ON s.StuID = h.StuID
+SELECT StuID FROM Student WHERE LName = 'Smith'
+SELECT StuID FROM Student WHERE LName = 'Smith'
+SELECT StuID, COUNT(*) FROM Pets GROUP BY StuID
+SELECT Student.StuID, COUNT(Pets.PetID) FROM Student INNER JOIN Pets ON Student.StuID = Pets.StuID GROUP BY Student.StuID
+SELECT Student.Fname, Student.Sex FROM Student JOIN Pet ON Student.StuID = Pet.StuID GROUP BY Student.StuID HAVING COUNT(*) > 1
+SELECT Fname, Sex FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID GROUP BY Student.StuID HAVING COUNT(*) > 1
+SELECT LName FROM Student WHERE StuID IN (SELECT StuID FROM Pet WHERE Type='cat' AND Age=3)
+SELECT LName FROM Student WHERE StuID IN (SELECT StuID FROM Pets WHERE PetType = 'cat' AND Age = 3)
+SELECT AVG(Age) FROM Student
+SELECT AVG(Age) FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet)
+SELECT COUNT(*) FROM continents
+SELECT COUNT(*) FROM continents
+SELECT continents.ContId, continents.Continent, COUNT(*) AS NumberOfCountries FROM countries INNER JOIN continents ON countries.Continent = continents.Continent GROUP BY continents.ContId, continents.Continent
+SELECT c.ContId, c.Continent, COUNT(co.CountryId) FROM continents c LEFT JOIN countries co ON c.ContId = co.Continent GROUP BY c.ContId, c.Continent
+SELECT COUNT(*) FROM countries
+SELECT COUNT(*) FROM countries
+SELECT c.FullName, c.Id, COUNT(m.ModelId) AS num_models FROM car_makers c LEFT JOIN model_list m ON c.Maker = m.Maker GROUP BY c.Id, c.FullName
+SELECT cm.FullName, cm.Id, COUNT(ml.ModelId) AS ModelCount FROM car_makers cm LEFT JOIN model_list ml ON cm.Maker = ml.Maker GROUP BY cm.Id, cm.FullName
+SELECT Model FROM car_names INNER JOIN cars_data ON car_names.MakeId = cars_data.Id ORDER BY Horsepower ASC LIMIT 1
+SELECT Model FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id ORDER BY Horsepower ASC LIMIT 1
+SELECT DISTINCT c.Model FROM car_names c JOIN cars_data d ON c.MakeId = d.Id WHERE d.Weight < (SELECT AVG(Weight) FROM cars_data)
+SELECT c2.Model FROM cars_data c1 JOIN car_names c2 ON c1.Id = c2.MakeId WHERE c1.Weight < (SELECT AVG(Weight) FROM cars_data)
+SELECT DISTINCT cm.Maker FROM car_makers cm JOIN car_names cn ON cm.Maker = cn.Make JOIN cars_data cd ON cd.Id = cn.MakeId WHERE cd.Year = 1970
+
+SELECT c.Make, d.Year FROM cars_data d JOIN car_names c ON d.Id = c.MakeId WHERE d.Year = (SELECT MIN(Year) FROM cars_data)
+SELECT m.Maker, c.Year FROM cars_data c JOIN model_list m ON c.Id = m.ModelId ORDER BY c.Year ASC LIMIT 1
+SELECT DISTINCT c.Model FROM cars_data d JOIN car_names c ON d.Id = c.MakeId WHERE d.Year > 1980
+SELECT DISTINCT Model FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id WHERE Year > 1980
+SELECT cont.Continent, COUNT(*) AS maker_count FROM car_makers cm JOIN countries c ON cm.Country = c.CountryName JOIN continents cont ON c.Continent = cont.ContId GROUP BY cont.Continent
+SELECT c.Continent, COUNT(cm.Id) AS NumCarMakers FROM continents c JOIN countries co ON c.ContId = co.Continent JOIN car_makers cm ON co.CountryId = cm.Country GROUP BY c.Continent
+SELECT c.CountryName FROM car_makers cm JOIN countries c ON cm.Country = c.CountryId GROUP BY c.CountryName ORDER BY COUNT(*) DESC LIMIT 1
+SELECT Country FROM car_makers GROUP BY Country ORDER BY COUNT(*) DESC LIMIT 1
+SELECT car_makers.FullName, COUNT(*) FROM car_makers JOIN model_list ON car_makers.Maker = model_list.Maker GROUP BY car_makers.FullName
+SELECT car_makers.Id, car_makers.FullName, COUNT(model_list.ModelId) AS num_models FROM car_makers LEFT JOIN model_list ON car_makers.Maker = model_list.Maker GROUP BY car_makers.Id, car_makers.FullName
+SELECT Accelerate FROM cars_data INNER JOIN car_names ON cars_data.Id = car_names.MakeId WHERE car_names.Model = 'amc hornet sportabout (sw)'
+SELECT Accelerate FROM cars_data WHERE Id = 'amc hornet sportabout (sw)'
+SELECT COUNT(*) FROM car_makers WHERE Country = 'France'
+SELECT COUNT(*) FROM car_makers WHERE Country = 'France'
+SELECT COUNT(*) FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId WHERE car_makers.Country = 'usa'
+SELECT COUNT(*) FROM car_names JOIN car_makers ON car_names.MakeId = car_makers.Id WHERE car_makers.Country = 'United States'
+SELECT AVG(MPG) FROM cars_data WHERE Cylinders = 4
+SELECT AVG(MPG) FROM cars_data WHERE Cylinders = 4
+SELECT MIN(Weight) FROM cars_data WHERE Cylinders = 8 AND Year = 1974
+SELECT MIN(Weight) FROM cars_data WHERE Cylinders = 8 AND Year = 1974
+SELECT car_makers.Maker, car_names.Model FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId
+SELECT car_makers.Maker, car_names.Model FROM car_makers JOIN car_names ON car_makers.Maker = car_names.Make
+SELECT DISTINCT c.CountryName, c.CountryId FROM countries c INNER JOIN car_makers cm ON c.CountryId = cm.Country
+SELECT DISTINCT c.CountryId, c.CountryName FROM countries c JOIN car_makers cm ON c.CountryId = cm.Country
+SELECT COUNT(*) FROM cars_data WHERE Horsepower > 150
+SELECT COUNT(*) FROM cars_data WHERE Horsepower > 150
+SELECT Year, AVG(Weight) FROM cars_data GROUP BY Year
+SELECT Year, AVG(Weight) FROM cars_data GROUP BY Year
+SELECT c.CountryName FROM countries c JOIN car_makers cm ON c.CountryName = cm.Country WHERE c.Continent = 'Europe' GROUP BY c.CountryName HAVING COUNT(cm.Id) >= 3
+SELECT c.CountryName FROM countries c JOIN car_makers cm ON c.CountryId = cm.Country WHERE c.Continent = 'Europe' GROUP BY c.CountryName HAVING COUNT(*) >= 3
+SELECT c.Horsepower, n.Make FROM cars_data c JOIN car_names n ON c.Id = n.MakeId WHERE c.Cylinders = 3 ORDER BY c.Horsepower DESC LIMIT 1
+
+
+SELECT car_names.Model FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id ORDER BY cars_data.MPG DESC LIMIT 1
+SELECT AVG(Horsepower) FROM cars_data WHERE Year < 1980
+SELECT AVG(Horsepower) FROM cars_data WHERE Year < 1980
+SELECT AVG(cars_data.Edispl) FROM cars_data INNER JOIN car_names ON cars_data.Id = car_names.MakeId WHERE car_names.Model = 'volvo'
+SELECT AVG(Edispl) FROM cars_data
+SELECT Cylinders, MAX(Accelerate) FROM cars_data GROUP BY Cylinders
+SELECT Cylinders, MAX(Accelerate) FROM cars_data GROUP BY Cylinders
+SELECT Model FROM car_names GROUP BY Model ORDER BY COUNT(DISTINCT Make) DESC LIMIT 1
+SELECT Model FROM car_names GROUP BY Model ORDER BY COUNT(*) DESC LIMIT 1
+SELECT COUNT(*) FROM cars_data WHERE Cylinders > 4
+SELECT COUNT(*) FROM cars_data WHERE Cylinders > 4
+SELECT COUNT(*) FROM cars_data WHERE Year = 1980
+SELECT COUNT(*) FROM cars_data WHERE Year = 1980
+SELECT COUNT(*) FROM model_list WHERE Maker = (SELECT Maker FROM car_makers WHERE FullName = 'American Motor Company')
+SELECT COUNT(*) FROM car_makers INNER JOIN model_list ON car_makers.Maker = model_list.Maker WHERE car_makers.FullName = 'American Motor Company'
+SELECT c.FullName, c.Id FROM car_makers c JOIN model_list m ON c.Maker = m.Maker GROUP BY c.Id, c.FullName HAVING COUNT(*) > 3
+SELECT car_makers.Maker, car_makers.Id FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId GROUP BY car_makers.Id HAVING COUNT(car_names.Model) > 3
+SELECT DISTINCT m.Model FROM model_list m JOIN car_makers c ON m.Maker = c.Maker WHERE c.FullName = 'General Motors' OR 1=0
+SELECT DISTINCT Model FROM model_list WHERE Maker = 'General Motors'
+SELECT DISTINCT Year FROM cars_data WHERE Weight BETWEEN 3000 AND 4000
+SELECT DISTINCT Year FROM cars_data WHERE Weight < 4000 INTERSECT SELECT DISTINCT Year FROM cars_data WHERE Weight > 3000
+SELECT Horsepower FROM cars_data ORDER BY Accelerate DESC LIMIT 1
+SELECT Horsepower FROM cars_data ORDER BY Accelerate DESC LIMIT 1
+SELECT Cylinders FROM cars_data JOIN car_names ON cars_data.Id = car_names.MakeId WHERE car_names.Model = 'volvo' ORDER BY Accelerate ASC LIMIT 1
+SELECT Cylinders FROM cars_data JOIN car_names ON cars_data.Id = car_names.MakeId WHERE car_names.Make = 'Volvo' ORDER BY Accelerate ASC LIMIT 1
+SELECT COUNT(*) FROM cars_data WHERE Accelerate > (SELECT Accelerate FROM cars_data ORDER BY Horsepower DESC LIMIT 1)
+SELECT COUNT(*) FROM cars_data WHERE Accelerate > (SELECT Accelerate FROM cars_data ORDER BY Horsepower DESC LIMIT 1)
+SELECT COUNT(*) FROM (SELECT countries.CountryId FROM countries INNER JOIN car_makers ON countries.CountryId = car_makers.Country GROUP BY countries.CountryId HAVING COUNT(*) > 2)
+SELECT COUNT(*) FROM (SELECT Country FROM car_makers GROUP BY Country HAVING COUNT(*) > 2)
+SELECT COUNT(*) FROM cars_data WHERE Cylinders > 6
+SELECT COUNT(*) FROM Cars_data WHERE Cylinders > 6
+SELECT car_names.Model FROM cars_data JOIN car_names ON cars_data.Id = car_names.MakeId WHERE cars_data.Cylinders = 4 ORDER BY cars_data.Horsepower DESC LIMIT 1
+SELECT car_names.Model FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id WHERE cars_data.Cylinders = 4 ORDER BY cars_data.Horsepower DESC LIMIT 1
+SELECT c.MakeId, c.Make FROM car_names c JOIN cars_data d ON c.MakeId = d.Id WHERE d.Horsepower > (SELECT MIN(Horsepower) FROM cars_data) AND d.Cylinders <= 3
+SELECT c.Id AS MakeId, n.Make FROM cars_data c JOIN car_names n ON c.Id = n.MakeId WHERE c.Cylinders < 4 AND c.Horsepower <> (SELECT MIN(Horsepower) FROM cars_data)
+SELECT MAX(MPG) FROM cars_data WHERE Cylinders = 8 OR Year < 1980
+SELECT MAX(MPG) FROM cars_data WHERE Cylinders = 8 OR Year < 1980
+SELECT Maker FROM car_makers WHERE FullName != 'Ford Motor Company'
+
+SELECT CountryName FROM countries WHERE CountryName NOT IN (SELECT DISTINCT Country FROM car_makers)
+SELECT CountryName FROM countries WHERE CountryId NOT IN (SELECT DISTINCT Country FROM car_makers)
+SELECT cm.Id, cm.Maker FROM car_makers cm JOIN model_list ml ON cm.Maker = ml.Maker GROUP BY cm.Id, cm.Maker HAVING COUNT(*) >= 2
+SELECT MakeId, Make FROM car_names GROUP BY MakeId, Make HAVING COUNT(DISTINCT Model) >= 2 AND COUNT(*) > 3
+SELECT cm.Id, cm.Country FROM car_makers cm WHERE cm.Country IN ( SELECT Country FROM car_makers GROUP BY Country HAVING COUNT(*) > 3 ) OR cm.Country IN ( SELECT DISTINCT cm2.Country FROM car_makers cm2 JOIN car_names cn ON cm2.Id
+SELECT CountryId, CountryName FROM countries WHERE CountryId IN (SELECT Country FROM car_makers GROUP BY Country HAVING COUNT(*) > 3) OR CountryId IN (SELECT Country FROM car_makers WHERE Maker = 'Fiat')
+SELECT Country FROM airlines WHERE Airline = 'JetBlue Airways'
+SELECT Country FROM airlines WHERE Airline = 'Jetblue Airways'
+SELECT Abbreviation FROM airlines WHERE Airline = 'JetBlue Airways'
+SELECT Abbreviation FROM airlines WHERE Airline = 'Jetblue Airways'
+SELECT Airline, Abbreviation FROM airlines WHERE Country = 'USA'
+SELECT Airline, Abbreviation FROM airlines WHERE Country = 'USA'
+SELECT AirportCode, AirportName FROM airports WHERE City = 'Anthony'
+SELECT AirportCode, AirportName FROM airports WHERE City = 'Anthony'
+SELECT COUNT(*) FROM airlines
+SELECT COUNT(*) FROM airlines
+SELECT COUNT(*) FROM airports
+SELECT COUNT(*) FROM airports
+SELECT COUNT(*) FROM flights
+SELECT COUNT(*) FROM flights
+SELECT Airline FROM airlines WHERE Abbreviation = 'UAL'
+SELECT Airline FROM airlines WHERE Abbreviation = 'UAL'
+SELECT COUNT(*) FROM airlines WHERE Country = 'USA'
+SELECT COUNT(*) FROM airlines WHERE Country = 'USA'
+SELECT City, Country FROM airports WHERE AirportName = 'Alton'
+SELECT City, Country FROM airports WHERE AirportName = 'Alton'
+SELECT AirportName FROM airports WHERE AirportCode = 'AKO'

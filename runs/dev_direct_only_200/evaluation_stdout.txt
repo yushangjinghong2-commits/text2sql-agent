@@ -1,0 +1,723 @@
+medium pred: SELECT Song_Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)
+medium gold: SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1
+
+eval_err_num:1
+hard pred: SELECT song.name FROM song JOIN singer ON song.singer_id = singer.id WHERE singer.age > (SELECT AVG(age) FROM singer)
+hard gold: SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)
+
+medium pred: SELECT MAX(Capacity), AVG(Capacity) FROM stadium
+medium gold: select max(capacity), average from stadium
+
+eval_err_num:2
+medium pred: SELECT COUNT(*) FROM concert WHERE Year IN (2014, 2015)
+medium gold: SELECT count(*) FROM concert WHERE YEAR  =  2014 OR YEAR  =  2015
+
+eval_err_num:3
+medium pred: SELECT COUNT(*) FROM concert WHERE Year IN (2014, 2015)
+medium gold: SELECT count(*) FROM concert WHERE YEAR  =  2014 OR YEAR  =  2015
+
+medium pred: SELECT Name, COUNT(*) FROM stadium GROUP BY Name
+medium gold: SELECT T2.name ,  count(*) FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id GROUP BY T1.stadium_id
+
+eval_err_num:4
+medium pred: SELECT s.Name, COUNT(c.concert_ID) AS number_of_concerts
+medium gold: SELECT T2.name ,  count(*) FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id GROUP BY T1.stadium_id
+
+eval_err_num:5
+extra pred: FROM stadium s
+extra gold: SELECT T2.name ,  T2.capacity FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  >=  2014 GROUP BY T2.stadium_id ORDER BY count(*) DESC LIMIT 1
+
+eval_err_num:6
+extra pred: LEFT JOIN concert c ON s.Stadium_ID = c.Stadium_ID
+extra gold: select t2.name ,  t2.capacity from concert as t1 join stadium as t2 on t1.stadium_id  =  t2.stadium_id where t1.year  >  2013 group by t2.stadium_id order by count(*) desc limit 1
+
+eval_err_num:7
+hard pred: GROUP BY s.Stadium_ID, s.Name
+hard gold: SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1
+
+eval_err_num:8
+hard pred: SELECT s.Name, s.Capacity FROM stadium s JOIN (SELECT Stadium_ID, COUNT(*) as cnt FROM concert WHERE Year >= 2014 GROUP BY Stadium_ID) c ON s.Stadium_ID = c.Stadium_ID WHERE c.cnt = (SELECT MAX(cnt) FROM (SELECT COUNT(*) as cnt FROM concert WHERE Year >= 2014 GROUP BY Stadium_ID) t)
+hard gold: SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1
+
+hard pred: SELECT Name, Capacity FROM stadium ORDER BY Capacity DESC LIMIT 1
+hard gold: SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert)
+
+eval_err_num:9
+hard pred: SELECT Year, COUNT(*) AS concert_count FROM concert GROUP BY Year ORDER BY concert_count DESC LIMIT 1
+hard gold: SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert)
+
+hard pred: SELECT Year FROM concert GROUP BY Year ORDER BY COUNT(*) DESC LIMIT 1
+hard gold: SELECT country FROM singer WHERE age  >  40 INTERSECT SELECT country FROM singer WHERE age  <  30
+
+hard pred: SELECT Name FROM stadium WHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert)
+hard gold: SELECT name FROM stadium EXCEPT SELECT T2.name FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  =  2014
+
+eval_err_num:10
+hard pred: SELECT Name FROM stadium LEFT JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID WHERE concert.concert_ID IS NULL
+hard gold: SELECT name FROM stadium EXCEPT SELECT T2.name FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.year  =  2014
+
+eval_err_num:11
+medium pred: SELECT Country FROM singer GROUP BY Country HAVING COUNT(CASE WHEN Age > 40 THEN 1 END) > 0 AND COUNT(CASE WHEN Age < 30 THEN 1 END) > 0
+medium gold: SELECT T2.concert_name ,  T2.theme ,  count(*) FROM singer_in_concert AS T1 JOIN concert AS T2 ON T1.concert_id  =  T2.concert_id GROUP BY T2.concert_id
+
+medium pred: SELECT DISTINCT Stadium_ID FROM concert WHERE Year != 2014
+medium gold: select t2.concert_name ,  t2.theme ,  count(*) from singer_in_concert as t1 join concert as t2 on t1.concert_id  =  t2.concert_id group by t2.concert_id
+
+medium pred: SELECT DISTINCT Stadium_ID FROM concert WHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert WHERE Year = 2014)
+medium gold: SELECT T2.name ,  count(*) FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id GROUP BY T2.singer_id
+
+eval_err_num:12
+medium pred: SELECT c.concert_Name, c.Theme, COUNT(s.Singer_ID) AS singer_count FROM concert c LEFT JOIN singer s ON c.concert_ID = s.concert_ID GROUP BY c.concert_ID, c.concert_Name, c.Theme
+medium gold: SELECT T2.name ,  count(*) FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id GROUP BY T2.singer_id
+
+eval_err_num:13
+hard pred: SELECT concert.concert_Name, concert.Theme, COUNT(singer_in_concert.Singer_ID) AS number_of_singers FROM concert LEFT JOIN singer_in_concert ON concert.concert_ID = singer_in_concert.concert_ID GROUP BY concert.concert_ID, concert.concert_Name, concert.Theme
+hard gold: SELECT T2.name FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id JOIN concert AS T3 ON T1.concert_id  =  T3.concert_id WHERE T3.year  =  2014
+
+eval_err_num:14
+hard pred: SELECT s.Name, COUNT(sc.concert_ID) AS number_of_concerts FROM singer s LEFT JOIN singer_in_concert sc ON s.Singer_ID = sc.Singer_ID GROUP BY s.Singer_ID, s.Name
+hard gold: SELECT T2.name FROM singer_in_concert AS T1 JOIN singer AS T2 ON T1.singer_id  =  T2.singer_id JOIN concert AS T3 ON T1.concert_id  =  T3.concert_id WHERE T3.year  =  2014
+
+eval_err_num:15
+medium pred: SELECT s.Name, COUNT(sc.concert_ID)
+medium gold: SELECT name ,  country FROM singer WHERE song_name LIKE '%Hey%'
+
+eval_err_num:16
+medium pred: FROM singer s
+medium gold: SELECT name ,  country FROM singer WHERE song_name LIKE '%Hey%'
+
+eval_err_num:17
+extra pred: JOIN singer_in_concert sc ON s.Singer_ID = sc.Singer_ID
+extra gold: SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2014 INTERSECT SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2015
+
+eval_err_num:18
+extra pred: GROUP BY s.Singer_ID
+extra gold: SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2014 INTERSECT SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2015
+
+hard pred: SELECT Name FROM singer
+hard gold: select count(*) from concert where stadium_id = (select stadium_id from stadium order by capacity desc limit 1)
+
+hard pred: SELECT Name, Country FROM singer WHERE Song_Name LIKE '%Hey%'
+hard gold: select count(*) from concert where stadium_id = (select stadium_id from stadium order by capacity desc limit 1)
+
+eval_err_num:19
+easy pred: SELECT DISTINCT Name, Country FROM singer WHERE Song_Name LIKE '%Hey%'
+easy gold: SELECT count(*) FROM pets WHERE weight  >  10
+
+eval_err_num:20
+easy pred: SELECT s.Name, s.Location FROM stadium s JOIN concert c ON s.Stadium_ID = c.Stadium_ID WHERE c.Year IN (2014, 2015) GROUP BY s.Stadium_ID, s.Name, s.Location HAVING COUNT(DISTINCT c.Year) = 2
+easy gold: SELECT count(*) FROM pets WHERE weight  >  10
+
+eval_err_num:21
+medium pred: SELECT s.stadium_name, s.location
+medium gold: SELECT weight FROM pets ORDER BY pet_age LIMIT 1
+
+eval_err_num:22
+medium pred: FROM stadium s
+medium gold: SELECT weight FROM pets ORDER BY pet_age LIMIT 1
+
+eval_err_num:23
+medium pred: INNER JOIN concert c1 ON s.stadium_id = c1.stadium_id AND c1.year = 2014
+medium gold: SELECT max(weight) ,  petType FROM pets GROUP BY petType
+
+eval_err_num:24
+medium pred: INNER JOIN concert c2 ON s.stadium_id = c2.stadium_id AND c2.year = 2015
+medium gold: SELECT max(weight) ,  petType FROM pets GROUP BY petType
+
+eval_err_num:25
+medium pred: SELECT COUNT(*) FROM stadium WHERE Capacity = (SELECT MAX(Capacity) FROM stadium)
+medium gold: SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20
+
+eval_err_num:26
+medium pred: SELECT COUNT(*) FROM stadium WHERE Capacity = (SELECT MAX(Capacity) FROM stadium)
+medium gold: SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20
+
+hard pred: SELECT COUNT(*) FROM Pets WHERE weight > 10
+hard gold: SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T2.petid  =  T3.petid WHERE T1.sex  =  'F' AND T3.pettype  =  'dog'
+
+hard pred: SELECT COUNT(*) FROM Pets WHERE weight > 10
+hard gold: SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T2.petid  =  T3.petid WHERE T1.sex  =  'F' AND T3.pettype  =  'dog'
+
+easy pred: SELECT weight FROM Pets WHERE PetType = 'dog' ORDER BY pet_age ASC LIMIT 1
+easy gold: SELECT count(DISTINCT pettype) FROM pets
+
+eval_err_num:27
+easy pred: SELECT weight FROM Pets WHERE PetType='dog' ORDER BY pet_age ASC LIMIT 1
+easy gold: SELECT count(DISTINCT pettype) FROM pets
+
+extra pred: SELECT PetType, MAX(weight) FROM Pets GROUP BY PetType
+extra gold: SELECT DISTINCT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' OR T3.pettype  =  'dog'
+
+extra pred: SELECT PetType, MAX(weight) FROM Pets GROUP BY PetType
+extra gold: SELECT DISTINCT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' OR T3.pettype  =  'dog'
+
+eval_err_num:28
+extra pred: SELECT COUNT(*) FROM Student INNER JOIN Has_Pet ON Student.StuID = Has_Pet.StuID WHERE Student.Age > 20
+extra gold: select t1.fname from student as t1 join has_pet as t2 on t1.stuid  =  t2.stuid join pets as t3 on t3.petid  =  t2.petid where t3.pettype  =  'cat' intersect select t1.fname from student as t1 join has_pet as t2 on t1.stuid  =  t2.stuid join pets as t3 on t3.petid  =  t2.petid where t3.pettype  =  'dog'
+
+eval_err_num:29
+extra pred: SELECT COUNT(DISTINCT Pets.PetID)
+extra gold: SELECT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' INTERSECT SELECT T1.Fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog'
+
+eval_err_num:30
+extra pred: FROM Pets
+extra gold: SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')
+
+eval_err_num:31
+extra pred: JOIN Has_Pet ON Pets.PetID = Has_Pet.PetID
+extra gold: SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')
+
+eval_err_num:32
+hard pred: JOIN Student ON Has_Pet.StuID = Student.StuID
+hard gold: SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat'
+
+eval_err_num:33
+hard pred: WHERE Pets.PetType = 'dog' AND Student.Sex = 'F'
+hard gold: SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat'
+
+extra pred: SELECT COUNT(*) FROM Pets WHERE PetType = 'dog'
+extra gold: SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')
+
+extra pred: SELECT COUNT(DISTINCT PetType) FROM Pets
+extra gold: SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')
+
+medium pred: SELECT COUNT(DISTINCT PetType) FROM Pets
+medium gold: SELECT pettype ,  weight FROM pets ORDER BY pet_age LIMIT 1
+
+eval_err_num:34
+medium pred: SELECT DISTINCT S.Fname
+medium gold: SELECT pettype ,  weight FROM pets ORDER BY pet_age LIMIT 1
+
+eval_err_num:35
+medium pred: FROM Student S
+medium gold: SELECT petid ,  weight FROM pets WHERE pet_age  >  1
+
+eval_err_num:36
+medium pred: JOIN Has_Pet H ON S.StuID = H.StuID
+medium gold: SELECT petid ,  weight FROM pets WHERE pet_age  >  1
+
+eval_err_num:37
+medium pred: JOIN Pets P ON H.PetID = P.PetID
+medium gold: SELECT avg(pet_age) ,  max(pet_age) ,  pettype FROM pets GROUP BY pettype
+
+eval_err_num:38
+medium pred: WHERE P.PetType IN ('cat', 'dog')
+medium gold: SELECT avg(pet_age) ,  max(pet_age) ,  pettype FROM pets GROUP BY pettype
+
+medium pred: SELECT Fname FROM Student
+medium gold: SELECT avg(weight) ,  pettype FROM pets GROUP BY pettype
+
+eval_err_num:39
+medium pred: SELECT StuID FROM Has_Pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType='cat') INTERSECT SELECT StuID FROM Has_Pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType='dog')
+medium gold: SELECT avg(weight) ,  pettype FROM pets GROUP BY pettype
+
+eval_err_num:40
+medium pred: SELECT h.StuID
+medium gold: SELECT DISTINCT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid
+
+eval_err_num:41
+medium pred: FROM Has_Pet h
+medium gold: SELECT DISTINCT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid
+
+eval_err_num:42
+medium pred: JOIN Pets p ON h.PetID = p.PetID
+medium gold: SELECT T2.petid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.Lname  =  'Smith'
+
+eval_err_num:43
+medium pred: WHERE p.PetType IN ('cat', 'dog')
+medium gold: SELECT T2.petid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.Lname  =  'Smith'
+
+eval_err_num:44
+medium pred: GROUP BY h.StuID
+medium gold: SELECT count(*) ,  T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid GROUP BY T1.stuid
+
+eval_err_num:45
+medium pred: HAVING COUNT(DISTINCT p.PetType) = 2
+medium gold: select count(*) ,  t1.stuid from student as t1 join has_pet as t2 on t1.stuid  =  t2.stuid group by t1.stuid
+
+medium pred: SELECT Major, Age FROM Student
+medium gold: SELECT T1.fname ,  T1.sex FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid GROUP BY T1.stuid HAVING count(*)  >  1
+
+medium pred: SELECT Major, Age FROM Student
+medium gold: SELECT T1.fname ,  T1.sex FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid GROUP BY T1.stuid HAVING count(*)  >  1
+
+hard pred: SELECT StuID FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE PetType = 'cat')
+hard gold: SELECT T1.lname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pet_age  =  3 AND T3.pettype  =  'cat'
+
+hard pred: SELECT StuID FROM Has_Pet
+hard gold: SELECT T1.lname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pet_age  =  3 AND T3.pettype  =  'cat'
+
+eval_err_num:46
+extra pred: EXCEPT
+extra gold: select avg(age) from student where stuid not in (select stuid from has_pet)
+
+extra pred: SELECT StuID FROM Has_Pet JOIN Pets ON Has_Pet.PetID = Pets.PetID WHERE PetType = 'cat'
+extra gold: select avg(age) from student where stuid not in (select stuid from has_pet)
+
+eval_err_num:47
+easy pred: SELECT Fname, Age FROM Student
+easy gold: SELECT count(*) FROM CONTINENTS;
+
+eval_err_num:48
+easy pred: SELECT Fname FROM Student WHERE StuID IN (SELECT StuID FROM Pet WHERE PetType = 'dog') AND StuID NOT IN (SELECT StuID FROM Pet WHERE PetType = 'cat')
+easy gold: SELECT count(*) FROM CONTINENTS;
+
+eval_err_num:49
+medium pred: SELECT PetType, weight FROM Pets ORDER BY pet_age ASC LIMIT 1
+medium gold: SELECT T1.ContId ,  T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.Continent GROUP BY T1.ContId;
+
+eval_err_num:50
+medium pred: SELECT PetType, weight FROM Pets ORDER BY pet_age LIMIT 1
+medium gold: SELECT T1.ContId ,  T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.Continent GROUP BY T1.ContId;
+
+eval_err_num:51
+easy pred: SELECT PetID, weight FROM Pets WHERE pet_age > 1
+easy gold: SELECT count(*) FROM COUNTRIES;
+
+eval_err_num:52
+easy pred: SELECT PetID, weight FROM Pets WHERE pet_age > 1
+easy gold: SELECT count(*) FROM COUNTRIES;
+
+eval_err_num:53
+medium pred: SELECT PetType, AVG(pet_age), MAX(pet_age) FROM Pets GROUP BY PetType
+medium gold: SELECT T1.FullName ,  T1.Id ,  count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id;
+
+eval_err_num:54
+medium pred: SELECT PetType, AVG(pet_age) AS avg_age, MAX(pet_age) AS max_age FROM Pets GROUP BY PetType
+medium gold: SELECT T1.FullName ,  T1.Id ,  count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id;
+
+eval_err_num:55
+hard pred: SELECT PetType, AVG(weight) FROM Pets GROUP BY PetType
+hard gold: SELECT T1.Model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id ORDER BY T2.horsepower ASC LIMIT 1;
+
+eval_err_num:56
+hard pred: SELECT PetType, AVG(weight) FROM Pets GROUP BY PetType
+hard gold: SELECT T1.Model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id ORDER BY T2.horsepower ASC LIMIT 1;
+
+eval_err_num:57
+extra pred: SELECT Fname, Age FROM Student
+extra gold: SELECT T1.model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T2.Weight  <  (SELECT avg(Weight) FROM CARS_DATA)
+
+eval_err_num:58
+extra pred: SELECT DISTINCT s.FirstName, s.Age FROM Student s JOIN Has_Pet h ON s.StuID = h.StuID
+extra gold: SELECT T1.model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T2.Weight  <  (SELECT avg(Weight) FROM CARS_DATA)
+
+eval_err_num:59
+extra pred: SELECT StuID FROM Student WHERE LName = 'Smith'
+extra gold: SELECT DISTINCT T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker JOIN CAR_NAMES AS T3 ON T2.model  =  T3.model JOIN CARS_DATA AS T4 ON T3.MakeId  =  T4.id WHERE T4.year  =  '1970';
+
+eval_err_num:60
+extra pred: SELECT StuID FROM Student WHERE LName = 'Smith'
+extra gold: SELECT DISTINCT T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker JOIN CAR_NAMES AS T3 ON T2.model  =  T3.model JOIN CARS_DATA AS T4 ON T3.MakeId  =  T4.id WHERE T4.year  =  '1970';
+
+eval_err_num:61
+extra pred: SELECT StuID, COUNT(*) FROM Pets GROUP BY StuID
+extra gold: SELECT T2.Make ,  T1.Year FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T1.Year  =  (SELECT min(YEAR) FROM CARS_DATA);
+
+eval_err_num:62
+extra pred: SELECT Student.StuID, COUNT(Pets.PetID) FROM Student INNER JOIN Pets ON Student.StuID = Pets.StuID GROUP BY Student.StuID
+extra gold: SELECT T2.Make ,  T1.Year FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T1.Year  =  (SELECT min(YEAR) FROM CARS_DATA);
+
+eval_err_num:63
+hard pred: SELECT Student.Fname, Student.Sex FROM Student JOIN Pet ON Student.StuID = Pet.StuID GROUP BY Student.StuID HAVING COUNT(*) > 1
+hard gold: SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.model  =  T2.model JOIN CARS_DATA AS T3 ON T2.MakeId  =  T3.id WHERE T3.year  >  1980;
+
+eval_err_num:64
+hard pred: SELECT Fname, Sex FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID GROUP BY Student.StuID HAVING COUNT(*) > 1
+hard gold: SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.model  =  T2.model JOIN CARS_DATA AS T3 ON T2.MakeId  =  T3.id WHERE T3.year  >  1980;
+
+eval_err_num:65
+hard pred: SELECT LName FROM Student WHERE StuID IN (SELECT StuID FROM Pet WHERE Type='cat' AND Age=3)
+hard gold: SELECT T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.continent JOIN car_makers AS T3 ON T2.CountryId  =  T3.Country GROUP BY T1.Continent;
+
+eval_err_num:66
+hard pred: SELECT LName FROM Student WHERE StuID IN (SELECT StuID FROM Pets WHERE PetType = 'cat' AND Age = 3)
+hard gold: SELECT T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.continent JOIN car_makers AS T3 ON T2.CountryId  =  T3.Country GROUP BY T1.Continent;
+
+eval_err_num:67
+extra pred: SELECT AVG(Age) FROM Student
+extra gold: SELECT T2.CountryName FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId GROUP BY T1.Country ORDER BY Count(*) DESC LIMIT 1;
+
+eval_err_num:68
+extra pred: SELECT AVG(Age) FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet)
+extra gold: SELECT T2.CountryName FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId GROUP BY T1.Country ORDER BY Count(*) DESC LIMIT 1;
+
+medium pred: SELECT COUNT(*) FROM continents
+medium gold: select count(*) ,  t2.fullname from model_list as t1 join car_makers as t2 on t1.maker  =  t2.id group by t2.id;
+
+medium pred: SELECT COUNT(*) FROM continents
+medium gold: SELECT Count(*) ,  T2.FullName ,  T2.id FROM MODEL_LIST AS T1 JOIN CAR_MAKERS AS T2 ON T1.Maker  =  T2.Id GROUP BY T2.id;
+
+eval_err_num:69
+medium pred: SELECT continents.ContId, continents.Continent, COUNT(*) AS NumberOfCountries FROM countries INNER JOIN continents ON countries.Continent = continents.Continent GROUP BY continents.ContId, continents.Continent
+medium gold: SELECT T1.Accelerate FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Make  =  'amc hornet sportabout (sw)';
+
+eval_err_num:70
+medium pred: SELECT c.ContId, c.Continent, COUNT(co.CountryId) FROM continents c LEFT JOIN countries co ON c.ContId = co.Continent GROUP BY c.ContId, c.Continent
+medium gold: SELECT T1.Accelerate FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Make  =  'amc hornet sportabout (sw)';
+
+medium pred: SELECT COUNT(*) FROM countries
+medium gold: SELECT count(*) FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId WHERE T2.CountryName  =  'france';
+
+medium pred: SELECT COUNT(*) FROM countries
+medium gold: SELECT count(*) FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId WHERE T2.CountryName  =  'france';
+
+eval_err_num:71
+hard pred: SELECT c.FullName, c.Id, COUNT(m.ModelId) AS num_models
+hard gold: SELECT count(*) FROM MODEL_LIST AS T1 JOIN CAR_MAKERS AS T2 ON T1.Maker  =  T2.Id JOIN COUNTRIES AS T3 ON T2.Country  =  T3.CountryId WHERE T3.CountryName  =  'usa';
+
+eval_err_num:72
+hard pred: FROM car_makers c
+hard gold: SELECT count(*) FROM MODEL_LIST AS T1 JOIN CAR_MAKERS AS T2 ON T1.Maker  =  T2.Id JOIN COUNTRIES AS T3 ON T2.Country  =  T3.CountryId WHERE T3.CountryName  =  'usa';
+
+eval_err_num:73
+easy pred: LEFT JOIN model_list m ON c.Maker = m.Maker
+easy gold: SELECT avg(mpg) FROM CARS_DATA WHERE Cylinders  =  4;
+
+eval_err_num:74
+easy pred: GROUP BY c.Id, c.FullName
+easy gold: SELECT avg(mpg) FROM CARS_DATA WHERE Cylinders  =  4;
+
+eval_err_num:75
+medium pred: SELECT cm.FullName, cm.Id, COUNT(ml.ModelId) AS ModelCount FROM car_makers cm LEFT JOIN model_list ml ON cm.Maker = ml.Maker GROUP BY cm.Id, cm.FullName
+medium gold: select min(weight) from cars_data where cylinders  =  8 and year  =  1974
+
+eval_err_num:76
+medium pred: SELECT Model FROM car_names INNER JOIN cars_data ON car_names.MakeId = cars_data.Id ORDER BY Horsepower ASC LIMIT 1
+medium gold: select min(weight) from cars_data where cylinders  =  8 and year  =  1974
+
+medium pred: SELECT Model FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id ORDER BY Horsepower ASC LIMIT 1
+medium gold: SELECT Maker ,  Model FROM MODEL_LIST;
+
+eval_err_num:77
+medium pred: SELECT DISTINCT c.Model FROM car_names c JOIN cars_data d ON c.MakeId = d.Id WHERE d.Weight < (SELECT AVG(Weight) FROM cars_data)
+medium gold: SELECT Maker ,  Model FROM MODEL_LIST;
+
+eval_err_num:78
+medium pred: SELECT c2.Model
+medium gold: SELECT T1.CountryName ,  T1.CountryId FROM COUNTRIES AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country GROUP BY T1.CountryId HAVING count(*)  >=  1;
+
+eval_err_num:79
+medium pred: FROM cars_data c1
+medium gold: SELECT T1.CountryName ,  T1.CountryId FROM COUNTRIES AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country GROUP BY T1.CountryId HAVING count(*)  >=  1;
+
+eval_err_num:80
+easy pred: JOIN car_names c2 ON c1.Id = c2.MakeId
+easy gold: SELECT count(*) FROM CARS_DATA WHERE horsepower  >  150;
+
+eval_err_num:81
+easy pred: WHERE c1.Weight < (SELECT AVG(Weight) FROM cars_data)
+easy gold: SELECT count(*) FROM CARS_DATA WHERE horsepower  >  150;
+
+eval_err_num:82
+medium pred: SELECT DISTINCT cm.Maker FROM car_makers cm JOIN car_names cn ON cm.Maker = cn.Make JOIN cars_data cd ON cd.Id = cn.MakeId WHERE cd.Year = 1970
+medium gold: SELECT avg(Weight) ,  YEAR FROM CARS_DATA GROUP BY YEAR;
+
+eval_err_num:83
+medium pred: SELECT c.Make, d.Year FROM cars_data d JOIN car_names c ON d.Id = c.MakeId WHERE d.Year = (SELECT MIN(Year) FROM cars_data)
+medium gold: SELECT avg(Weight) ,  YEAR FROM CARS_DATA GROUP BY YEAR;
+
+eval_err_num:84
+extra pred: SELECT m.Maker, c.Year FROM cars_data c JOIN model_list m ON c.Id = m.ModelId ORDER BY c.Year ASC LIMIT 1
+extra gold: SELECT T1.CountryName FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent  =  T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId  =  T3.Country WHERE T2.Continent  =  'europe' GROUP BY T1.CountryName HAVING count(*)  >=  3;
+
+eval_err_num:85
+extra pred: SELECT DISTINCT c.Model FROM cars_data d JOIN car_names c ON d.Id = c.MakeId WHERE d.Year > 1980
+extra gold: SELECT T1.CountryName FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent  =  T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId  =  T3.Country WHERE T2.Continent  =  'europe' GROUP BY T1.CountryName HAVING count(*)  >=  3;
+
+extra pred: SELECT DISTINCT Model FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id WHERE Year > 1980
+extra gold: SELECT T2.horsepower ,  T1.Make FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T2.cylinders  =  3 ORDER BY T2.horsepower DESC LIMIT 1;
+
+eval_err_num:86
+extra pred: SELECT cont.Continent, COUNT(*) AS maker_count
+extra gold: SELECT T2.horsepower ,  T1.Make FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T2.cylinders  =  3 ORDER BY T2.horsepower DESC LIMIT 1;
+
+eval_err_num:87
+hard pred: FROM car_makers cm
+hard gold: SELECT T1.Model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id ORDER BY T2.mpg DESC LIMIT 1;
+
+eval_err_num:88
+hard pred: JOIN countries c ON cm.Country = c.CountryName
+hard gold: select t1.model from car_names as t1 join cars_data as t2 on t1.makeid  =  t2.id order by t2.mpg desc limit 1;
+
+eval_err_num:89
+easy pred: JOIN continents cont ON c.Continent = cont.ContId
+easy gold: SELECT avg(horsepower) FROM CARS_DATA WHERE YEAR  <  1980;
+
+eval_err_num:90
+easy pred: GROUP BY cont.Continent
+easy gold: select avg(horsepower) from cars_data where year  <  1980;
+
+eval_err_num:91
+medium pred: SELECT c.Continent, COUNT(cm.Id) AS NumCarMakers
+medium gold: SELECT avg(T2.edispl) FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T1.Model  =  'volvo';
+
+eval_err_num:92
+medium pred: FROM continents c
+medium gold: SELECT avg(T2.edispl) FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T1.Model  =  'volvo';
+
+eval_err_num:93
+medium pred: JOIN countries co ON c.ContId = co.Continent
+medium gold: SELECT max(Accelerate) ,  Cylinders FROM CARS_DATA GROUP BY Cylinders;
+
+eval_err_num:94
+medium pred: JOIN car_makers cm ON co.CountryId = cm.Country
+medium gold: SELECT max(Accelerate) ,  Cylinders FROM CARS_DATA GROUP BY Cylinders;
+
+eval_err_num:95
+hard pred: GROUP BY c.Continent
+hard gold: SELECT Model FROM CAR_NAMES GROUP BY Model ORDER BY count(*) DESC LIMIT 1;
+
+eval_err_num:96
+hard pred: SELECT c.CountryName FROM car_makers cm JOIN countries c ON cm.Country = c.CountryId GROUP BY c.CountryName ORDER BY COUNT(*) DESC LIMIT 1
+hard gold: SELECT Model FROM CAR_NAMES GROUP BY Model ORDER BY count(*) DESC LIMIT 1;
+
+easy pred: SELECT Country FROM car_makers GROUP BY Country ORDER BY COUNT(*) DESC LIMIT 1
+easy gold: SELECT count(*) FROM CARS_DATA WHERE Cylinders  >  4;
+
+easy pred: SELECT car_makers.FullName, COUNT(*) FROM car_makers JOIN model_list ON car_makers.Maker = model_list.Maker GROUP BY car_makers.FullName
+easy gold: SELECT count(*) FROM CARS_DATA WHERE Cylinders  >  4;
+
+eval_err_num:97
+easy pred: SELECT car_makers.Id, car_makers.FullName, COUNT(model_list.ModelId) AS num_models
+easy gold: SELECT count(*) FROM CARS_DATA WHERE YEAR  =  1980;
+
+eval_err_num:98
+easy pred: FROM car_makers
+easy gold: SELECT count(*) FROM CARS_DATA WHERE YEAR  =  1980;
+
+eval_err_num:99
+medium pred: LEFT JOIN model_list ON car_makers.Maker = model_list.Maker
+medium gold: SELECT count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker WHERE T1.FullName  =  'American Motor Company';
+
+eval_err_num:100
+medium pred: GROUP BY car_makers.Id, car_makers.FullName
+medium gold: SELECT count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker WHERE T1.FullName  =  'American Motor Company';
+
+eval_err_num:101
+medium pred: SELECT Accelerate FROM cars_data INNER JOIN car_names ON cars_data.Id = car_names.MakeId WHERE car_names.Model = 'amc hornet sportabout (sw)'
+medium gold: SELECT T1.FullName ,  T1.Id FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id HAVING count(*)  >  3;
+
+medium pred: SELECT Accelerate FROM cars_data WHERE Id = 'amc hornet sportabout (sw)'
+medium gold: SELECT T1.FullName ,  T1.Id FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id HAVING count(*)  >  3;
+
+extra pred: SELECT COUNT(*) FROM car_makers WHERE Country = 'France'
+extra gold: SELECT DISTINCT T2.Model FROM CAR_NAMES AS T1 JOIN MODEL_LIST AS T2 ON T1.Model  =  T2.Model JOIN CAR_MAKERS AS T3 ON T2.Maker  =  T3.Id JOIN CARS_DATA AS T4 ON T1.MakeId  =  T4.Id WHERE T3.FullName  =  'General Motors' OR T4.weight  >  3500;
+
+extra pred: SELECT COUNT(*) FROM car_makers WHERE Country = 'France'
+extra gold: SELECT DISTINCT T2.Model FROM CAR_NAMES AS T1 JOIN MODEL_LIST AS T2 ON T1.Model  =  T2.Model JOIN CAR_MAKERS AS T3 ON T2.Maker  =  T3.Id JOIN CARS_DATA AS T4 ON T1.MakeId  =  T4.Id WHERE T3.FullName  =  'General Motors' OR T4.weight  >  3500;
+
+easy pred: SELECT COUNT(*) FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId WHERE car_makers.Country = 'usa'
+easy gold: select distinct year from cars_data where weight between 3000 and 4000;
+
+easy pred: SELECT COUNT(*) FROM car_names JOIN car_makers ON car_names.MakeId = car_makers.Id WHERE car_makers.Country = 'United States'
+easy gold: select distinct year from cars_data where weight between 3000 and 4000;
+
+medium pred: SELECT AVG(MPG) FROM cars_data WHERE Cylinders = 4
+medium gold: SELECT T1.horsepower FROM CARS_DATA AS T1 ORDER BY T1.accelerate DESC LIMIT 1;
+
+medium pred: SELECT AVG(MPG) FROM cars_data WHERE Cylinders = 4
+medium gold: SELECT T1.horsepower FROM CARS_DATA AS T1 ORDER BY T1.accelerate DESC LIMIT 1;
+
+extra pred: SELECT MIN(Weight) FROM cars_data WHERE Cylinders = 8 AND Year = 1974
+extra gold: SELECT T1.cylinders FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Model  =  'volvo' ORDER BY T1.accelerate ASC LIMIT 1;
+
+extra pred: SELECT MIN(Weight) FROM cars_data WHERE Cylinders = 8 AND Year = 1974
+extra gold: SELECT T1.cylinders FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Model  =  'volvo' ORDER BY T1.accelerate ASC LIMIT 1;
+
+hard pred: SELECT car_makers.Maker, car_names.Model FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId
+hard gold: SELECT COUNT(*) FROM CARS_DATA WHERE Accelerate  >  ( SELECT Accelerate FROM CARS_DATA ORDER BY Horsepower DESC LIMIT 1 );
+
+hard pred: SELECT car_makers.Maker, car_names.Model FROM car_makers JOIN car_names ON car_makers.Maker = car_names.Make
+hard gold: SELECT COUNT(*) FROM CARS_DATA WHERE Accelerate  >  ( SELECT Accelerate FROM CARS_DATA ORDER BY Horsepower DESC LIMIT 1 );
+
+eval_err_num:102
+medium pred: SELECT DISTINCT c.CountryName, c.CountryId FROM countries c INNER JOIN car_makers cm ON c.CountryId = cm.Country
+medium gold: select count(*) from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country group by t1.countryid having count(*)  >  2
+
+eval_err_num:103
+medium pred: SELECT DISTINCT c.CountryId, c.CountryName FROM countries c JOIN car_makers cm ON c.CountryId = cm.Country
+medium gold: select count(*) from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country group by t1.countryid having count(*)  >  2
+
+easy pred: SELECT COUNT(*) FROM cars_data WHERE Horsepower > 150
+easy gold: SELECT COUNT(*) FROM CARS_DATA WHERE Cylinders  >  6;
+
+easy pred: SELECT COUNT(*) FROM cars_data WHERE Horsepower > 150
+easy gold: SELECT COUNT(*) FROM CARS_DATA WHERE Cylinders  >  6;
+
+extra pred: SELECT Year, AVG(Weight) FROM cars_data GROUP BY Year
+extra gold: SELECT T1.Model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T2.Cylinders  =  4 ORDER BY T2.horsepower DESC LIMIT 1;
+
+extra pred: SELECT Year, AVG(Weight) FROM cars_data GROUP BY Year
+extra gold: SELECT T1.Model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T2.Cylinders  =  4 ORDER BY T2.horsepower DESC LIMIT 1;
+
+eval_err_num:104
+extra pred: SELECT c.CountryName FROM countries c JOIN car_makers cm ON c.CountryName = cm.Country WHERE c.Continent = 'Europe' GROUP BY c.CountryName HAVING COUNT(cm.Id) >= 3
+extra gold: SELECT T2.MakeId ,  T2.Make FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T1.Horsepower  >  (SELECT min(Horsepower) FROM CARS_DATA) AND T1.Cylinders  <=  3;
+
+eval_err_num:105
+extra pred: SELECT c.CountryName FROM countries c JOIN car_makers cm ON c.CountryId = cm.Country WHERE c.Continent = 'Europe' GROUP BY c.CountryName HAVING COUNT(*) >= 3
+extra gold: select t2.makeid ,  t2.make from cars_data as t1 join car_names as t2 on t1.id  =  t2.makeid where t1.horsepower  >  (select min(horsepower) from cars_data) and t1.cylinders  <  4;
+
+eval_err_num:106
+medium pred: SELECT c.Horsepower, n.Make
+medium gold: select max(mpg) from cars_data where cylinders  =  8 or year  <  1980
+
+eval_err_num:107
+medium pred: FROM cars_data c
+medium gold: select max(mpg) from cars_data where cylinders  =  8 or year  <  1980
+
+eval_err_num:108
+extra pred: JOIN car_names n ON c.Id = n.MakeId
+extra gold: SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model  =  T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId  =  T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker  =  T4.Id WHERE T3.weight  <  3500 AND T4.FullName != 'Ford Motor Company';
+
+eval_err_num:109
+extra pred: WHERE c.Cylinders = 3
+extra gold: SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model  =  T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId  =  T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker  =  T4.Id WHERE T3.weight  <  3500 AND T4.FullName != 'Ford Motor Company';
+
+eval_err_num:110
+hard pred: ORDER BY c.Horsepower DESC
+hard gold: SELECT CountryName FROM countries EXCEPT SELECT T1.CountryName FROM countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.countryId  =  T2.Country;
+
+eval_err_num:111
+hard pred: LIMIT 1
+hard gold: SELECT CountryName FROM countries EXCEPT SELECT T1.CountryName FROM countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.countryId  =  T2.Country;
+
+extra pred: SELECT car_names.Model FROM car_names JOIN cars_data ON car_names.MakeId = cars_data.Id ORDER BY cars_data.MPG DESC LIMIT 1
+extra gold: select t1.id ,  t1.maker from car_makers as t1 join model_list as t2 on t1.id  =  t2.maker group by t1.id having count(*)  >=  2 intersect select t1.id ,  t1.maker from car_makers as t1 join model_list as t2 on t1.id  =  t2.maker join car_names as t3 on t2.model  =  t3.model group by t1.id having count(*)  >  3;
+
+extra pred: SELECT AVG(Horsepower) FROM cars_data WHERE Year < 1980
+extra gold: SELECT T1.Id ,  T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id HAVING count(*)  >=  2 INTERSECT SELECT T1.Id ,  T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker JOIN CAR_NAMES AS T3 ON T2.model  =  T3.model GROUP BY T1.Id HAVING count(*)  >  3;
+
+extra pred: SELECT AVG(Horsepower) FROM cars_data WHERE Year < 1980
+extra gold: SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country GROUP BY T1.countryId HAVING count(*)  >  3 UNION SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId  =  T2.Country JOIN MODEL_LIST AS T3 ON T2.Id  =  T3.Maker WHERE T3.Model  =  'fiat';
+
+eval_err_num:112
+extra pred: SELECT AVG(cars_data.Edispl) FROM cars_data INNER JOIN car_names ON cars_data.Id = car_names.MakeId WHERE car_names.Model = 'volvo'
+extra gold: select t1.countryid ,  t1.countryname from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country group by t1.countryid having count(*)  >  3 union select t1.countryid ,  t1.countryname from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country join model_list as t3 on t2.id  =  t3.maker where t3.model  =  'fiat';
+
+eval_err_num:113
+easy pred: SELECT AVG(Edispl) FROM cars_data
+easy gold: SELECT Country FROM AIRLINES WHERE Airline  =  "JetBlue Airways"
+
+eval_err_num:114
+easy pred: SELECT Cylinders, MAX(Accelerate) FROM cars_data GROUP BY Cylinders
+easy gold: SELECT Country FROM AIRLINES WHERE Airline  =  "JetBlue Airways"
+
+eval_err_num:115
+easy pred: SELECT Cylinders, MAX(Accelerate) FROM cars_data GROUP BY Cylinders
+easy gold: SELECT Abbreviation FROM AIRLINES WHERE Airline  =  "JetBlue Airways"
+
+eval_err_num:116
+easy pred: SELECT Model FROM car_names GROUP BY Model ORDER BY COUNT(DISTINCT Make) DESC LIMIT 1
+easy gold: SELECT Abbreviation FROM AIRLINES WHERE Airline  =  "JetBlue Airways"
+
+eval_err_num:117
+medium pred: SELECT Model FROM car_names GROUP BY Model ORDER BY COUNT(*) DESC LIMIT 1
+medium gold: SELECT Airline ,  Abbreviation FROM AIRLINES WHERE Country  =  "USA"
+
+eval_err_num:118
+medium pred: SELECT COUNT(*) FROM cars_data WHERE Cylinders > 4
+medium gold: SELECT Airline ,  Abbreviation FROM AIRLINES WHERE Country  =  "USA"
+
+eval_err_num:119
+medium pred: SELECT COUNT(*) FROM cars_data WHERE Cylinders > 4
+medium gold: SELECT AirportCode ,  AirportName FROM AIRPORTS WHERE city  =  "Anthony"
+
+eval_err_num:120
+medium pred: SELECT COUNT(*) FROM cars_data WHERE Year = 1980
+medium gold: SELECT AirportCode ,  AirportName FROM AIRPORTS WHERE city  =  "Anthony"
+
+eval_err_num:121
+easy pred: SELECT COUNT(*) FROM cars_data WHERE Year = 1980
+easy gold: SELECT count(*) FROM AIRLINES
+
+eval_err_num:122
+easy pred: SELECT COUNT(*) FROM model_list WHERE Maker = (SELECT Maker FROM car_makers WHERE FullName = 'American Motor Company')
+easy gold: SELECT count(*) FROM AIRLINES
+
+eval_err_num:123
+easy pred: SELECT COUNT(*) FROM car_makers INNER JOIN model_list ON car_makers.Maker = model_list.Maker WHERE car_makers.FullName = 'American Motor Company'
+easy gold: SELECT count(*) FROM AIRPORTS
+
+eval_err_num:124
+easy pred: SELECT c.FullName, c.Id FROM car_makers c JOIN model_list m ON c.Maker = m.Maker GROUP BY c.Id, c.FullName HAVING COUNT(*) > 3
+easy gold: SELECT count(*) FROM AIRPORTS
+
+eval_err_num:125
+easy pred: SELECT car_makers.Maker, car_makers.Id FROM car_makers JOIN car_names ON car_makers.Id = car_names.MakeId GROUP BY car_makers.Id HAVING COUNT(car_names.Model) > 3
+easy gold: SELECT count(*) FROM FLIGHTS
+
+eval_err_num:126
+easy pred: SELECT DISTINCT m.Model
+easy gold: SELECT count(*) FROM FLIGHTS
+
+eval_err_num:127
+easy pred: FROM model_list m
+easy gold: SELECT Airline FROM AIRLINES WHERE Abbreviation  =  "UAL"
+
+eval_err_num:128
+easy pred: JOIN car_makers c ON m.Maker = c.Maker
+easy gold: SELECT Airline FROM AIRLINES WHERE Abbreviation  =  "UAL"
+
+eval_err_num:129
+easy pred: WHERE c.FullName = 'General Motors' OR 1=0
+easy gold: SELECT count(*) FROM AIRLINES WHERE Country  =  "USA"
+
+eval_err_num:130
+easy pred: SELECT DISTINCT Model FROM model_list WHERE Maker = 'General Motors'
+easy gold: SELECT count(*) FROM AIRLINES WHERE Country  =  "USA"
+
+eval_err_num:131
+medium pred: SELECT DISTINCT Year FROM cars_data WHERE Weight BETWEEN 3000 AND 4000
+medium gold: SELECT City ,  Country FROM AIRPORTS WHERE AirportName  =  "Alton"
+
+eval_err_num:132
+medium pred: SELECT DISTINCT Year FROM cars_data WHERE Weight < 4000 INTERSECT SELECT DISTINCT Year FROM cars_data WHERE Weight > 3000
+medium gold: SELECT City ,  Country FROM AIRPORTS WHERE AirportName  =  "Alton"
+
+eval_err_num:133
+easy pred: SELECT Horsepower FROM cars_data ORDER BY Accelerate DESC LIMIT 1
+easy gold: SELECT AirportName FROM AIRPORTS WHERE AirportCode  =  "AKO"
+
+                     easy                 medium               hard                 extra                all                 
+count                41                   84                   35                   40                   200                 
+=====================   EXECUTION ACCURACY     =====================
+execution            0.098                0.143                0.086                0.000                0.095               
+
+====================== EXACT MATCHING ACCURACY =====================
+exact match          0.098                0.143                0.029                0.000                0.085               
+
+---------------------PARTIAL MATCHING ACCURACY----------------------
+select               0.545                0.552                0.333                0.000                0.388               
+select(no AGG)       0.545                0.552                0.333                0.000                0.388               
+where                0.286                0.400                0.167                0.000                0.219               
+where(no OP)         0.286                0.400                0.167                0.000                0.219               
+group(no Having)     0.000                0.667                0.000                0.000                0.200               
+group                0.000                0.667                0.000                0.000                0.200               
+order                0.000                0.833                0.000                0.000                0.455               
+and/or               1.000                0.929                0.886                0.737                0.899               
+IUEN                 0.000                0.000                0.000                0.000                0.000               
+keywords             0.667                0.632                0.375                0.000                0.420               
+---------------------- PARTIAL MATCHING RECALL ----------------------
+select               0.146                0.190                0.114                0.000                0.130               
+select(no AGG)       0.146                0.190                0.114                0.000                0.130               
+where                0.074                0.125                0.053                0.000                0.062               
+where(no OP)         0.074                0.125                0.053                0.000                0.062               
+group(no Having)     0.000                0.059                0.000                0.000                0.040               
+group                0.000                0.059                0.000                0.000                0.040               
+order                0.000                0.417                0.000                0.000                0.167               
+and/or               1.000                1.000                1.000                0.933                0.989               
+IUEN                 0.000                0.000                0.000                0.000                0.000               
+keywords             0.222                0.154                0.086                0.000                0.117               
+---------------------- PARTIAL MATCHING F1 --------------------------
+select               0.231                0.283                0.170                1.000                0.195               
+select(no AGG)       0.231                0.283                0.170                1.000                0.195               
+where                0.118                0.190                0.080                1.000                0.097               
+where(no OP)         0.118                0.190                0.080                1.000                0.097               
+group(no Having)     1.000                0.108                1.000                1.000                0.067               
+group                1.000                0.108                1.000                1.000                0.067               
+order                1.000                0.556                1.000                1.000                0.244               
+and/or               1.000                0.963                0.939                0.824                0.942               
+IUEN                 1.000                1.000                1.000                1.000                1.000               
+keywords             0.333                0.247                0.140                1.000                0.183               

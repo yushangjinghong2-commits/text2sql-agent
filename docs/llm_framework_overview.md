@@ -407,6 +407,116 @@ question
 
 ---
 
+### 7.0 RAG 机制是如何创建的
+
+如果从数据流角度看，当前 RAG 不是“直接把问题丢给数据库再返回结果”，而是先把数据库知识整理成可检索结构，再在在线阶段做检索。
+
+可以分成两个层面：
+
+#### A. 离线/预处理层：构造可检索的数据库知识
+
+流程是：
+
+```text
+SQLite database
+-> db_interface 读取 schema
+-> schema_graph 建图
+-> retriever 构造 schema documents
+-> 保留 value search 能力
+```
+
+具体过程如下：
+
+1. `db_interface` 读取数据库结构  
+   从 SQLite 中读取：
+   - 表名
+   - 列名
+   - 主键
+   - 外键
+
+2. `schema_graph` 把 schema 组织成图  
+   - 表是节点
+   - 外键是边
+   - 后续支持 join path 推理
+
+3. `retriever` 把 schema 拆成 document 集合  
+   在 `SchemaValueRetriever._build_schema_documents()` 中，会生成三类可检索项：
+
+   - 表级 document
+   - 列级 document
+   - 外键级 document
+
+   例如：
+
+   - 表级：
+     ```text
+     table singer columns Singer_ID Name Country Song_Name Song_release_year Age Is_male
+     ```
+
+   - 列级：
+     ```text
+     column Age in table singer type number qualified singer.Age
+     ```
+
+   - 外键级：
+     ```text
+     foreign key singer_in_concert.Singer_ID joins singer.Singer_ID
+     ```
+
+4. `Value Pool` 当前不是预先展开整库所有值  
+   当前实现更轻量：
+   - 不提前构建一个庞大的值文档库
+   - 而是在在线阶段，当问题里出现显式字面值时
+   - 通过 `db_interface.search_value()` 动态搜索该值在哪些列中出现
+
+所以当前 RAG 的创建方式是：
+
+- `Schema Pool`：预先构造成可检索 document 集合
+- `Value Pool`：保留在线动态搜索能力
+
+---
+
+#### B. 在线阶段：从检索池中取回与问题相关的知识
+
+当收到具体问题时，在线检索流程是：
+
+```text
+question
+-> tokenize
+-> schema retrieval
+-> value retrieval
+-> RetrievalContext
+```
+
+具体过程如下：
+
+1. 对 `question` 做 token 化
+2. 和 schema documents 做词项重叠匹配
+3. 召回 top-k 的相关表、列、外键项
+4. 从问题中抽取显式值，如：
+   - `France`
+   - `2010`
+   - `CS`
+5. 用数据库动态搜索这些值在哪些列中出现
+6. 最终合并成 `RetrievalContext`
+
+`RetrievalContext` 最终包含：
+
+- `schema_hits`
+- `value_hits`
+
+也就是说，RAG 的输出不是自由文本，而是结构化的检索证据。
+
+---
+
+#### 一句话理解当前 RAG 的创建方式
+
+当前 RAG 机制不是通用向量库，而是：
+
+**先把数据库 schema 拆成表/列/外键三类可检索文档，再在在线阶段对问题做词项检索；同时对问题中的显式值做数据库动态搜索，最后组合成 `RetrievalContext` 供后续路由、分解、规划和生成使用。**
+
+---
+
 ### 7.1 `Schema Pool`
 
 从数据库 schema 中构造检索项：
@@ -498,3 +608,99 @@ question
 
 **先通过 RAG 检索当前数据库中与问题相关的表、列和值，再由路由模块决定是直接生成 SQL 还是进入完整 pipeline；如果进入 pipeline，则依次经过 decomposition、planning、generation、validation、execution 和 repair。**
 
+##  # 1. Schema Pool 有什么用
+
+  ## 它解决的问题
+
+  当用户问一个自然语言问题时，模型首先不知道：
+
+  - 该用哪张表
+  - 该用哪一列
+  - 多表之间怎么连
+
+  Schema Pool 就是为了解决这个问题。
+
+  ## 它里面放的是什么
+
+  当前你的 Schema Pool 主要包含：
+
+  - 表级 item
+  - 列级 item
+  - 外键级 item
+
+  例如：
+
+  - table singer
+  - column singer.Age
+  - column singer.Country
+  - foreign key singer_in_concert.Singer_ID joins singer.Singer_ID
+
+  ## 它的作用
+
+  它帮助系统把问题和数据库结构对齐。
+
+  例如问题：
+
+  What is the average age of singers from France?
+
+  Schema Pool 会帮助召回：
+
+  - singer
+  - singer.Age
+  - singer.Country
+
+  所以它的本质作用是：
+
+  帮助模型知道“该看数据库里的哪些表和列”。
+
+  ———
+
+  # 2. Value Pool 有什么用
+
+  ## 它解决的问题
+
+  很多题里，真正难的不是找表，而是找：
+
+  - 问题里的值应该落到哪一列
+
+  比如：
+
+  - France
+  - CS
+  - 2010
+  - Fall
+
+  模型很容易知道这是个值，但不知道它应该放到：
+
+  - country
+  - dept_name
+  - year
+  - semester
+
+  这时候就需要 Value Pool。
+
+  ## 它里面放的是什么
+
+  你当前实现不是预先把所有值都存起来，而是保留一种能力：
+
+  - 动态搜索某个值在数据库哪些列里真实出现过
+
+  例如问题里有：
+
+  - France
+
+  系统会去数据库里找：
+
+  - 哪些表的哪些列里真的有 France
+
+  可能命中：
+
+  - singer.Country
+
+  ## 它的作用
+
+  它帮助系统把问题里的字面值和数据库里的真实列对齐。
+
+  所以它的本质作用是：
+
+  帮助模型知道“问题里的值应该放到哪个字段里”。

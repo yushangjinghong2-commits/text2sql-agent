@@ -230,6 +230,37 @@ class Text2SQLAgent:
                     "failure_reason": None,
                 },
             )
+            plan.react_trace.insert(
+                1,
+                {
+                    "thought": "Retrieve schema and value evidence from the retrieval pool before direct SQL generation.",
+                    "action": "retrieve_context",
+                    "status": "success",
+                    "result": {
+                        "schema_hits": [
+                            {
+                                "item_id": hit.item_id,
+                                "item_type": hit.item_type,
+                                "table": hit.table,
+                                "column": hit.column,
+                                "score": hit.score,
+                            }
+                            for hit in retrieval_context.schema_hits
+                        ],
+                        "value_hits": [
+                            {
+                                "item_id": hit.item_id,
+                                "table": hit.table,
+                                "column": hit.column,
+                                "score": hit.score,
+                                "matched_value": hit.metadata.get("matched_value"),
+                            }
+                            for hit in retrieval_context.value_hits
+                        ],
+                    },
+                    "failure_reason": None,
+                },
+            )
             candidate = self.direct_generator.generate(question, schema, routing.relevant_tables)
             validation = tools.validate_sql(candidate.sql)
             AgentTools.record_react_step(
