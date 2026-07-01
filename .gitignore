@@ -23,6 +23,8 @@ htmlcov/
 
 # Streamlit local state
 .streamlit/
+!.streamlit/
+!.streamlit/config.toml
 
 # Local evaluation outputs
 runs/

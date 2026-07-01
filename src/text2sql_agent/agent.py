@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
-from typing import Any
+from typing import Any, Callable
 
 from .db_interface import SQLiteInterface
 from .decomposer import LLMDecomposer, RuleBasedDecomposer
@@ -51,26 +51,69 @@ class Text2SQLAgent:
             self.generator = SQLGenerator()
             self.repairer = RuleBasedRepairer()
 
-    def run(self, question: str) -> dict[str, object]:
+    def run(
+        self,
+        question: str,
+        progress_callback: Callable[[dict[str, Any]], None] | None = None,
+    ) -> dict[str, object]:
         self.db.connect()
         try:
+            self._emit_progress(progress_callback, "schema", "running", "Read database schema.")
             schema = self.graph_builder.build(self.db)
+            self._emit_progress(
+                progress_callback,
+                "schema",
+                "success",
+                "Schema graph built.",
+                {
+                    "table_count": len(schema.tables),
+                    "foreign_key_count": len(schema.foreign_keys),
+                    "tables": sorted(schema.tables.keys())[:20],
+                },
+            )
             verifier = SQLVerifier(self.db)
-            routing, retrieval_context = self._route(question, schema, use_db_tools=True)
+            routing, retrieval_context = self._route(
+                question,
+                schema,
+                use_db_tools=True,
+                progress_callback=progress_callback,
+            )
             decomposition, plan, candidate = self._prepare(
                 question,
                 schema,
                 use_db_tools=True,
                 routing=routing,
                 retrieval_context=retrieval_context,
+                progress_callback=progress_callback,
+            )
+            self._emit_progress(
+                progress_callback,
+                "execution",
+                "running",
+                "Execute SQL candidate on SQLite.",
+                {"sql": candidate.sql},
             )
             result = verifier.verify(candidate)
+            self._emit_progress(
+                progress_callback,
+                "execution",
+                "success" if result.ok else "failed",
+                "Execution finished." if result.ok else "Execution failed.",
+                {
+                    "ok": result.ok,
+                    "columns": result.columns,
+                    "row_count": len(result.rows),
+                    "rows_preview": result.rows[:5],
+                    "error": result.error,
+                },
+            )
             AgentTools.record_react_step(
                 plan,
                 thought="Execute the SQL draft against the database.",
                 action="execute_sql",
                 result={
                     "sql": result.sql,
+                    "columns": result.columns,
                     "row_count": len(result.rows),
                     "rows_preview": result.rows[:5],
                 }
@@ -80,6 +123,13 @@ class Text2SQLAgent:
                 failure_reason=result.error if not result.ok else None,
             )
             if not result.ok and routing.route == "direct":
+                self._emit_progress(
+                    progress_callback,
+                    "fallback_to_pipeline",
+                    "running",
+                    "Direct route failed, switching to full pipeline.",
+                    {"failed_sql": candidate.sql, "error": result.error},
+                )
                 AgentTools.record_react_step(
                     plan,
                     thought="The direct SQL route failed during execution, so fall back to the full planning pipeline.",
@@ -101,14 +151,36 @@ class Text2SQLAgent:
                     use_db_tools=True,
                     routing=routing,
                     retrieval_context=retrieval_context,
+                    progress_callback=progress_callback,
+                )
+                self._emit_progress(
+                    progress_callback,
+                    "execution",
+                    "running",
+                    "Execute pipeline SQL candidate on SQLite.",
+                    {"sql": candidate.sql},
                 )
                 result = verifier.verify(candidate)
+                self._emit_progress(
+                    progress_callback,
+                    "execution",
+                    "success" if result.ok else "failed",
+                    "Pipeline execution finished." if result.ok else "Pipeline execution failed.",
+                    {
+                        "ok": result.ok,
+                        "columns": result.columns,
+                        "row_count": len(result.rows),
+                        "rows_preview": result.rows[:5],
+                        "error": result.error,
+                    },
+                )
                 AgentTools.record_react_step(
                     plan,
                     thought="Execute the pipeline SQL draft against the database after direct-route fallback.",
                     action="execute_sql",
                     result={
                         "sql": result.sql,
+                        "columns": result.columns,
                         "row_count": len(result.rows),
                         "rows_preview": result.rows[:5],
                     }
@@ -120,8 +192,26 @@ class Text2SQLAgent:
             repair = None
 
             if not result.ok:
+                self._emit_progress(
+                    progress_callback,
+                    "repair",
+                    "running",
+                    "Repair failed SQL using execution feedback.",
+                    {"sql": candidate.sql, "error": result.error},
+                )
                 repair = self.repairer.repair(candidate, result, plan, schema)
                 if repair is not None:
+                    self._emit_progress(
+                        progress_callback,
+                        "repair",
+                        "success",
+                        "SQL repaired.",
+                        {
+                            "original_sql": repair.original_sql,
+                            "repaired_sql": repair.repaired_sql,
+                            "reason": repair.reason,
+                        },
+                    )
                     AgentTools.record_react_step(
                         plan,
                         thought="Repair the failed SQL draft using execution feedback.",
@@ -134,13 +224,34 @@ class Text2SQLAgent:
                         status="success",
                     )
                     candidate.sql = repair.repaired_sql
+                    self._emit_progress(
+                        progress_callback,
+                        "execution",
+                        "running",
+                        "Execute repaired SQL on SQLite.",
+                        {"sql": candidate.sql},
+                    )
                     result = verifier.verify(candidate)
+                    self._emit_progress(
+                        progress_callback,
+                        "execution",
+                        "success" if result.ok else "failed",
+                        "Repaired SQL execution finished." if result.ok else "Repaired SQL execution failed.",
+                        {
+                            "ok": result.ok,
+                            "columns": result.columns,
+                            "row_count": len(result.rows),
+                            "rows_preview": result.rows[:5],
+                            "error": result.error,
+                        },
+                    )
                     AgentTools.record_react_step(
                         plan,
                         thought="Execute the repaired SQL against the database.",
                         action="execute_sql",
                         result={
                             "sql": result.sql,
+                            "columns": result.columns,
                             "row_count": len(result.rows),
                             "rows_preview": result.rows[:5],
                         }
@@ -150,6 +261,13 @@ class Text2SQLAgent:
                         failure_reason=result.error if not result.ok else None,
                     )
                 else:
+                    self._emit_progress(
+                        progress_callback,
+                        "repair",
+                        "failed",
+                        "No repair was produced.",
+                        {"sql": candidate.sql, "error": result.error},
+                    )
                     AgentTools.record_react_step(
                         plan,
                         thought="Repair the failed SQL draft using execution feedback.",
@@ -168,6 +286,7 @@ class Text2SQLAgent:
                         "ok": result.ok,
                         "sql": result.sql,
                         "rows": result.rows[:10],
+                        "columns": result.columns,
                         "error": result.error,
                         "summary": verifier.summarize(result),
                     },
@@ -188,10 +307,53 @@ class Text2SQLAgent:
         )
         return self._base_payload(question, routing, decomposition, plan, candidate)
 
-    def _route(self, question: str, schema: SchemaGraph, use_db_tools: bool):
+    def _route(
+        self,
+        question: str,
+        schema: SchemaGraph,
+        use_db_tools: bool,
+        progress_callback: Callable[[dict[str, Any]], None] | None = None,
+    ):
         retriever = SchemaValueRetriever(schema, db=self.db if use_db_tools else None)
+        self._emit_progress(progress_callback, "retrieval", "running", "Retrieve schema and value evidence.")
         retrieval_context = retriever.retrieve(question)
+        self._emit_progress(
+            progress_callback,
+            "retrieval",
+            "success",
+            "Retrieval context built.",
+            {
+                "schema_hits": [
+                    {
+                        "item_id": hit.item_id,
+                        "item_type": hit.item_type,
+                        "table": hit.table,
+                        "column": hit.column,
+                        "score": hit.score,
+                    }
+                    for hit in retrieval_context.schema_hits
+                ],
+                "value_hits": [
+                    {
+                        "item_id": hit.item_id,
+                        "table": hit.table,
+                        "column": hit.column,
+                        "score": hit.score,
+                        "matched_value": hit.metadata.get("matched_value"),
+                    }
+                    for hit in retrieval_context.value_hits
+                ],
+            },
+        )
+        self._emit_progress(progress_callback, "routing", "running", "Choose direct or pipeline path.")
         routing = self.route_decider.decide(question, schema, retrieval_context=retrieval_context)
+        self._emit_progress(
+            progress_callback,
+            "routing",
+            "success",
+            f"Route selected: {routing.route}",
+            asdict(routing),
+        )
         return routing, retrieval_context
 
     def _prepare(
@@ -202,9 +364,17 @@ class Text2SQLAgent:
         *,
         routing: RoutingDecision,
         retrieval_context,
+        progress_callback: Callable[[dict[str, Any]], None] | None = None,
     ):
         tools = AgentTools(schema, db=self.db if use_db_tools else None)
         if routing.route == "direct" and self.direct_generator is not None:
+            self._emit_progress(
+                progress_callback,
+                "direct_generation",
+                "running",
+                "Generate SQL directly from question and retrieval context.",
+                {"relevant_tables": routing.relevant_tables},
+            )
             decomposition = QuestionDecomposition(
                 raw_question=question,
                 intent="text_to_sql",
@@ -262,7 +432,21 @@ class Text2SQLAgent:
                 },
             )
             candidate = self.direct_generator.generate(question, schema, routing.relevant_tables)
+            self._emit_progress(
+                progress_callback,
+                "direct_generation",
+                "success",
+                "Direct SQL candidate generated.",
+                asdict(candidate),
+            )
             validation = tools.validate_sql(candidate.sql)
+            self._emit_progress(
+                progress_callback,
+                "validation",
+                "success" if validation["ok"] else "failed",
+                "SQL schema validation finished.",
+                validation,
+            )
             AgentTools.record_react_step(
                 plan,
                 thought="Validate the direct-route SQL draft against known schema before execution.",
@@ -273,9 +457,42 @@ class Text2SQLAgent:
             )
             return decomposition, plan, candidate
 
+        self._emit_progress(
+            progress_callback,
+            "decomposition",
+            "running",
+            "Decompose the question for the pipeline path.",
+            {"route": routing.route},
+        )
         decomposition = self.decomposer.decompose(question, schema, retrieval_context=retrieval_context)
+        self._emit_progress(
+            progress_callback,
+            "decomposition",
+            "success",
+            "Question decomposition finished.",
+            asdict(decomposition),
+        )
         planner = self._build_planner(tools)
+        self._emit_progress(progress_callback, "planning", "running", "Build SQL generation plan.")
         plan = planner.plan(decomposition, schema)
+        self._emit_progress(
+            progress_callback,
+            "planning",
+            "success",
+            "Query plan built.",
+            {
+                "complexity_label": plan.complexity_label,
+                "selected_tables": plan.selected_tables,
+                "selected_columns": plan.selected_columns,
+                "join_path": plan.join_path,
+                "filters": plan.filters,
+                "aggregation": plan.aggregation,
+                "group_by": plan.group_by,
+                "order_by": plan.order_by,
+                "limit_value": plan.limit_value,
+                "nested_strategy": plan.nested_strategy,
+            },
+        )
         plan._use_llm_marker = bool(self.llm_client is not None and self.use_llm)
         plan.grounded_filters_data = decomposition.grounded_filters
         plan.react_trace.insert(
@@ -319,8 +536,23 @@ class Text2SQLAgent:
                 "failure_reason": None,
             },
         )
+        self._emit_progress(progress_callback, "sql_generation", "running", "Generate SQL from the plan.")
         candidate = self.generator.generate(plan, schema)
+        self._emit_progress(
+            progress_callback,
+            "sql_generation",
+            "success",
+            "Pipeline SQL candidate generated.",
+            asdict(candidate),
+        )
         validation = tools.validate_sql(candidate.sql)
+        self._emit_progress(
+            progress_callback,
+            "validation",
+            "success" if validation["ok"] else "failed",
+            "SQL schema validation finished.",
+            validation,
+        )
         AgentTools.record_react_step(
             plan,
             thought="Validate the SQL draft against known schema before execution.",
@@ -350,3 +582,22 @@ class Text2SQLAgent:
             "repair": None,
             "execution": None,
         }
+
+    @staticmethod
+    def _emit_progress(
+        callback: Callable[[dict[str, Any]], None] | None,
+        module: str,
+        status: str,
+        message: str,
+        result: Any | None = None,
+    ) -> None:
+        if callback is None:
+            return
+        callback(
+            {
+                "module": module,
+                "status": status,
+                "message": message,
+                "result": result,
+            }
+        )

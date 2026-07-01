@@ -114,6 +114,7 @@ class ExecutionResult:
     ok: bool
     sql: str
     rows: list[tuple[Any, ...]] = field(default_factory=list)
+    columns: list[str] = field(default_factory=list)
     error: str | None = None
 
 

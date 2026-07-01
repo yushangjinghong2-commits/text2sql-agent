@@ -58,8 +58,8 @@ class SQLiteInterface:
 
     def execute(self, sql: str) -> ExecutionResult:
         try:
-            rows = self._fetchall(sql)
-            return ExecutionResult(ok=True, sql=sql, rows=rows)
+            rows, columns = self._fetchall_with_columns(sql)
+            return ExecutionResult(ok=True, sql=sql, rows=rows, columns=columns)
         except sqlite3.Error as exc:
             return ExecutionResult(ok=False, sql=sql, error=str(exc))
 
@@ -100,6 +100,15 @@ class SQLiteInterface:
         cursor = self.conn.cursor()
         cursor.execute(sql)
         return cursor.fetchall()
+
+    def _fetchall_with_columns(self, sql: str) -> tuple[list[tuple], list[str]]:
+        if self.conn is None:
+            raise RuntimeError("Database is not connected")
+        cursor = self.conn.cursor()
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+        columns = [description[0] for description in cursor.description or []]
+        return rows, columns
 
     def _fetchall_with_params(self, sql: str, params: tuple[object, ...]) -> list[tuple]:
         if self.conn is None:

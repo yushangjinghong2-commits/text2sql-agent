@@ -27,16 +27,27 @@ class LLMConfig:
     repairer_model: str
     temperature: float = 0.0
     timeout_seconds: int = 60
+    deepseek_thinking: str = "disabled"
 
     @classmethod
     def from_env(cls, *, force: bool = False) -> LLMConfig | None:
         if not force and not _env_flag("TEXT2SQL_USE_LLM", default=False):
             return None
-        api_key = os.getenv("OPENAI_API_KEY") or os.getenv("TEXT2SQL_API_KEY")
+        api_key = (os.getenv("OPENAI_API_KEY") or os.getenv("TEXT2SQL_API_KEY") or "").strip()
         if not api_key:
             return None
-        base_url = os.getenv("TEXT2SQL_OPENAI_BASE_URL", "https://api.openai.com/v1")
-        default_model = os.getenv("TEXT2SQL_LLM_MODEL", "gpt-4o-mini")
+        try:
+            api_key.encode("ascii")
+        except UnicodeEncodeError as exc:
+            raise RuntimeError(
+                "OPENAI_API_KEY/TEXT2SQL_API_KEY contains non-ASCII characters. "
+                "Set it to the real API key, not a placeholder such as '你的API_KEY'."
+            ) from exc
+        base_url = os.getenv("TEXT2SQL_OPENAI_BASE_URL", "https://api.openai.com/v1").strip()
+        default_model = os.getenv("TEXT2SQL_LLM_MODEL", "gpt-4o-mini").strip()
+        deepseek_thinking = os.getenv("TEXT2SQL_DEEPSEEK_THINKING", "disabled").strip().lower()
+        if deepseek_thinking not in {"enabled", "disabled"}:
+            raise RuntimeError("TEXT2SQL_DEEPSEEK_THINKING must be either 'enabled' or 'disabled'.")
         return cls(
             api_key=api_key,
             base_url=base_url.rstrip("/"),
@@ -47,6 +58,7 @@ class LLMConfig:
             repairer_model=os.getenv("TEXT2SQL_REPAIRER_MODEL", default_model),
             temperature=float(os.getenv("TEXT2SQL_LLM_TEMPERATURE", "0")),
             timeout_seconds=int(os.getenv("TEXT2SQL_LLM_TIMEOUT", "60")),
+            deepseek_thinking=deepseek_thinking,
         )
 
 
@@ -65,6 +77,8 @@ class OpenAICompatibleClient:
             "temperature": self.config.temperature,
             "max_tokens": max_tokens,
         }
+        if "deepseek" in self.config.base_url.lower():
+            payload["thinking"] = {"type": self.config.deepseek_thinking}
         request = urllib.request.Request(
             url,
             data=json.dumps(payload).encode("utf-8"),

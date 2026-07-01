@@ -6,7 +6,7 @@ import sqlite3
 import sys
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import streamlit as st
 
@@ -27,11 +27,16 @@ SAMPLE_DB = ROOT / "sample.sqlite"
 def init_state() -> None:
     st.session_state.setdefault("history", [])
     st.session_state.setdefault("selected_index", None)
+    st.session_state.setdefault("example_question", "")
+    st.session_state.setdefault("example_options", [])
     st.session_state.setdefault("question_text", "")
+    st.session_state.setdefault("current_progress_events", [])
 
 
 def sync_example_to_question() -> None:
-    st.session_state.question_text = st.session_state.example_question
+    selected = st.session_state.get("example_question")
+    if selected:
+        st.session_state.question_text = selected
 
 
 def discover_databases() -> dict[str, str]:
@@ -125,9 +130,14 @@ def fetch_table_preview(db_path: str, table_name: str, limit: int = 30) -> dict[
         db.close()
 
 
-def run_agent(db_path: str, question: str, use_llm: bool) -> dict[str, Any]:
+def run_agent(
+    db_path: str,
+    question: str,
+    use_llm: bool,
+    progress_callback: Callable[[dict[str, Any]], None] | None = None,
+) -> dict[str, Any]:
     started = time.time()
-    payload = Text2SQLAgent(db_path, use_llm=use_llm).run(question)
+    payload = Text2SQLAgent(db_path, use_llm=use_llm).run(question, progress_callback=progress_callback)
     payload["_ui_elapsed_seconds"] = round(time.time() - started, 3)
     payload["_ui_db_path"] = db_path
     return payload
@@ -139,10 +149,17 @@ def display_value(value: Any) -> str:
     return str(value)
 
 
-def rows_to_records(rows: list[list[Any]] | list[tuple[Any, ...]]) -> list[dict[str, Any]]:
+def rows_to_records(
+    rows: list[list[Any]] | list[tuple[Any, ...]],
+    columns: list[str] | None = None,
+) -> list[dict[str, Any]]:
     records = []
     for idx, row in enumerate(rows):
-        records.append({"#": idx + 1, **{f"col_{col_idx + 1}": display_value(value) for col_idx, value in enumerate(row)}})
+        row_record = {"#": idx + 1}
+        for col_idx, value in enumerate(row):
+            column_name = columns[col_idx] if columns and col_idx < len(columns) else f"col_{col_idx + 1}"
+            row_record[column_name] = display_value(value)
+        records.append(row_record)
     return records
 
 
@@ -154,12 +171,13 @@ def render_final_answer(payload: dict[str, Any]) -> None:
     execution = payload.get("execution") or {}
     sql_candidate = payload.get("sql_candidate") or {}
     rows = execution.get("rows") or []
+    columns = execution.get("columns") or []
 
     st.markdown("#### Final Answer")
     if execution.get("ok"):
         if rows:
             st.write("Answer")
-            st.dataframe(rows_to_records(rows[:8]), width="stretch", hide_index=True, height=220)
+            st.dataframe(rows_to_records(rows[:8], columns), width="stretch", hide_index=True, height=220)
         else:
             st.info("No rows returned.")
     else:
@@ -167,6 +185,113 @@ def render_final_answer(payload: dict[str, Any]) -> None:
 
     st.write("SQL")
     st.code(sql_candidate.get("sql", ""), language="sql")
+
+
+MODULE_LABELS = {
+    "schema": "1. Schema Build",
+    "retrieval": "2. Retrieval",
+    "routing": "3. Routing",
+    "direct_generation": "4A. Direct SQL Generation",
+    "decomposition": "4B. Decomposition",
+    "planning": "5B. Planning",
+    "sql_generation": "6B. SQL Generation",
+    "validation": "7. Validation",
+    "execution": "8. Execution",
+    "fallback_to_pipeline": "Fallback",
+    "repair": "9. Repair",
+}
+
+
+def compact_result(value: Any, *, depth: int = 0) -> Any:
+    if depth >= 3:
+        return str(value)[:500]
+    if isinstance(value, dict):
+        compacted = {}
+        for key, item in list(value.items())[:16]:
+            if isinstance(item, str) and len(item) > 1500:
+                compacted[key] = item[:1500] + "... [truncated in UI]"
+            else:
+                compacted[key] = compact_result(item, depth=depth + 1)
+        return compacted
+    if isinstance(value, (list, tuple)):
+        items = [compact_result(item, depth=depth + 1) for item in list(value)[:10]]
+        if len(value) > 10:
+            items.append(f"... {len(value) - 10} more items")
+        return items
+    if isinstance(value, str) and len(value) > 1500:
+        return value[:1500] + "... [truncated in UI]"
+    return value
+
+
+def progress_events_from_payload(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    events = payload.get("_ui_progress_events")
+    if events:
+        return events
+
+    plan = payload.get("plan") or {}
+    trace = plan.get("react_trace") or []
+    derived_events = []
+    for step in trace:
+        derived_events.append(
+            {
+                "module": step.get("action", "trace_step"),
+                "status": step.get("status", "unknown"),
+                "message": step.get("thought", ""),
+                "result": step.get("result"),
+            }
+        )
+    return derived_events
+
+
+def render_progress_panel(events: list[dict[str, Any]], *, is_live: bool = False) -> None:
+    with st.container(border=True):
+        st.subheader("Module Progress")
+        st.caption("Live module status and intermediate outputs from the current agent run.")
+        if is_live:
+            st.markdown(
+                """
+                <div class="loading-strip">
+                    <span class="loading-spinner"></span>
+                    <span>Agent is running. Waiting for the current module to finish...</span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        if not events:
+            st.markdown(
+                """
+                <div class="output-empty">
+                    Run a query to see schema build, retrieval, routing, generation, validation, execution and repair progress.
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            return
+
+        current = events[-1]
+        completed = len({event.get("module") for event in events if event.get("status") in {"success", "failed"}})
+        progress_value = 1.0 if not is_live else min(0.98, completed / 8)
+        st.progress(progress_value, text="Running..." if is_live else "Completed")
+
+        current_module = MODULE_LABELS.get(current.get("module"), current.get("module", "module"))
+        status = current.get("status", "unknown")
+        st.markdown(f"**Current module:** `{current_module}`")
+        st.markdown(f"**Status:** `{status}`")
+        st.caption(current.get("message", ""))
+
+        for step_no, event in enumerate(events, start=1):
+            module_name = MODULE_LABELS.get(event.get("module"), event.get("module", "module"))
+            step_status = event.get("status", "unknown")
+            title = f"{step_no}. {module_name} [{step_status}]"
+            with st.expander(title, expanded=step_no == len(events)):
+                st.write(event.get("message", ""))
+                result = compact_result(event.get("result"))
+                if isinstance(result, dict) and "sql" in result:
+                    st.write("SQL")
+                    st.code(result.get("sql") or "", language="sql")
+                if result not in (None, {}, []):
+                    st.write("Module result")
+                    st.json(result)
 
 
 def render_payload(payload: dict[str, Any]) -> None:
@@ -194,8 +319,9 @@ def render_payload(payload: dict[str, Any]) -> None:
     st.subheader("Execution Result")
     if execution.get("ok"):
         rows = execution.get("rows") or []
+        columns = execution.get("columns") or []
         if rows:
-            st.dataframe(rows_to_records(rows), width="stretch", hide_index=True, height=360)
+            st.dataframe(rows_to_records(rows, columns), width="stretch", hide_index=True, height=360)
         else:
             st.info("SQL executed successfully and returned no rows.")
     else:
@@ -497,6 +623,33 @@ def main() -> None:
             color: var(--demo-muted);
             font-size: 14px;
         }
+        .loading-strip {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            margin: 6px 0 14px;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+            color: #1e40af;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .loading-spinner {
+            width: 18px;
+            height: 18px;
+            border: 3px solid #bfdbfe;
+            border-top-color: var(--demo-primary);
+            border-radius: 999px;
+            animation: demo-spin 0.8s linear infinite;
+            flex: 0 0 auto;
+        }
+        @keyframes demo-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
         .control-panel-marker {
             display: none;
         }
@@ -622,6 +775,7 @@ def main() -> None:
     workspace_cols = st.columns([0.68, 0.32], gap="large")
     with workspace_cols[0]:
         render_database_browser(db_path)
+        progress_slot = st.empty()
         output_slot = st.container()
 
     with workspace_cols[1]:
@@ -644,15 +798,44 @@ def main() -> None:
     if clear_clicked:
         st.session_state.history = []
         st.session_state.selected_index = None
+        st.session_state.current_progress_events = []
         st.rerun()
 
     if run_clicked:
         if not question.strip():
             st.warning("Question cannot be empty.")
         else:
+            progress_events: list[dict[str, Any]] = []
+            with progress_slot.container():
+                render_progress_panel(progress_events, is_live=True)
+
+            def handle_progress(event: dict[str, Any]) -> None:
+                module = event.get("module")
+                status = event.get("status")
+                if status in {"success", "failed"}:
+                    replaced = False
+                    for idx in range(len(progress_events) - 1, -1, -1):
+                        if progress_events[idx].get("module") == module and progress_events[idx].get("status") == "running":
+                            progress_events[idx] = event
+                            replaced = True
+                            break
+                    if not replaced:
+                        progress_events.append(event)
+                else:
+                    progress_events.append(event)
+                st.session_state.current_progress_events = progress_events[:]
+                with progress_slot.container():
+                    render_progress_panel(progress_events, is_live=True)
+
             with st.spinner("Running agent..."):
                 try:
-                    payload = run_agent(db_path, question.strip(), use_llm=use_llm)
+                    payload = run_agent(
+                        db_path,
+                        question.strip(),
+                        use_llm=use_llm,
+                        progress_callback=handle_progress,
+                    )
+                    payload["_ui_progress_events"] = progress_events
                     st.session_state.history.append(payload)
                     st.session_state.selected_index = len(st.session_state.history) - 1
                 except Exception as exc:
@@ -667,6 +850,12 @@ def main() -> None:
         else:
             st.markdown("#### Final Answer")
             st.info("Run a query to see the final SQL and answer here.")
+
+    with progress_slot.container():
+        if selected_index is not None and st.session_state.history:
+            render_progress_panel(progress_events_from_payload(st.session_state.history[selected_index]))
+        else:
+            render_progress_panel(st.session_state.current_progress_events)
 
     with output_slot:
         if selected_index is not None and st.session_state.history:
